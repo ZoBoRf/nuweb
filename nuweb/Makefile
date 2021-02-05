@@ -21,8 +21,8 @@ DIST = Makefile README nuweb.w nuwebsty.w test htdocs nuweb.el \
 	$(TARGET)doc.tex $(SRCS) $(HDRS) $(BIBS) $(STYS)
 
 %.tex: %.w
-	nuweb -r $<
-	nuweb -r $<
+	./nuweb.exe -r $<
+	./nuweb.exe -r $<
 
 %: %.tex
 	latex2html -split 0 $(basename $<)

@@ -91,7 +91,34 @@ void write_html(file_name, html_name)
               case 'q':
               case 'D':
               case 'd': {
+                          int lineno_flag = FALSE;
+                          int space = ' ';
+                          if (c == 'd' || c == 'D')
+                          {
+                            int cc1 = source_get();
+                            if (cc1 == '+') {
+                              int cc2 = source_get();
+                              if (cc2 == 'n')
+                              {
+                                lineno_flag = TRUE;
+                                source_ungetc(&space);
+                              }
+                              else
+                              {
+                                source_ungetc(&cc2);
+                              }
+                            }
+                            else if (cc1 == 'n') {
+                              lineno_flag = TRUE;
+                              source_ungetc(&space);
+                            }
+                            else 
+                              source_ungetc(&cc1);
+                          }
+                          
                           Name *name = collect_macro_name();
+                          if (c == 'd' || c == 'D')
+                            name->lineno_flag = lineno_flag;
                           {
                             fputs("\\begin{rawhtml}\n", html_file);
                             fputs("<pre>\n", html_file);

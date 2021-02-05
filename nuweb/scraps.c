@@ -217,7 +217,7 @@ int collect_scrap()
                                     case '*':
                                        sector = current_sector;
                                        /* Add user identifier use */
-                                       name = name_add(&user_names, new_name, sector);
+                                       name = name_add(&user_names, new_name, sector, FALSE);
                                        if (!name->uses || name->uses->scrap != current_scrap) {
                                          Scrap_Node *use = (Scrap_Node *) arena_getmem(sizeof(Scrap_Node));
                                          use->scrap = current_scrap;
@@ -228,7 +228,7 @@ int collect_scrap()
                                        break;
                                     case '-':
                                        /* Add user identifier use */
-                                       name = name_add(&user_names, new_name, sector);
+                                       name = name_add(&user_names, new_name, sector, FALSE);
                                        if (!name->uses || name->uses->scrap != current_scrap) {
                                          Scrap_Node *use = (Scrap_Node *) arena_getmem(sizeof(Scrap_Node));
                                          use->scrap = current_scrap;
@@ -242,7 +242,7 @@ int collect_scrap()
                                        /* Fall through */
                                     case '+':
                                        /* Add user identifier definition */
-                                       name = name_add(&user_names, new_name, sector);
+                                       name = name_add(&user_names, new_name, sector, FALSE);
                                        if (!name->defs || name->defs->scrap != current_scrap) {
                                          Scrap_Node *def = (Scrap_Node *) arena_getmem(sizeof(Scrap_Node));
                                          def->scrap = current_scrap;
@@ -331,7 +331,7 @@ int collect_scrap()
                                /* Get label from */
                                char  label_name[MAX_NAME_LEN];
                                char * p = label_name;
-                               while (c = source_get(), c != nw_char) /* Here is 148c-01 */
+                               while (c = source_get(), c != nw_char) /* Here is 149a-01 */
                                   *p++ = c;
                                *p = '\0';
                                c = source_get();
@@ -816,7 +816,7 @@ int write_scraps(file, spelling, defs, global_indent, indent_chars,
                                   /* Get label from */
                                   char  label_name[MAX_NAME_LEN];
                                   char * p = label_name;
-                                  while (c = pop(&reader), c != nw_char) /* Here is 148c-01 */
+                                  while (c = pop(&reader), c != nw_char) /* Here is 149a-01 */
                                      *p++ = c;
                                   *p = '\0';
                                   c = pop(&reader);
@@ -1636,7 +1636,7 @@ static int reject_match(name, post, reader)
   int len = strlen(name->spelling);
   char first = name->spelling[0];
   char last = name->spelling[len - 1];
-  char prev = prev_char(reader, len);
+  unsigned char prev = prev_char(reader, len);
   if (sym_char(last) && sym_char(post)) return TRUE;
   if (sym_char(first) && sym_char(prev)) return TRUE;
   if (op_char(last) && op_char(post)) return TRUE;

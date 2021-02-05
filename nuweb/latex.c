@@ -110,9 +110,17 @@ void write_tex(file_name, tex_name, sector)
                           /* Fill in the middle of the scrap environment */
                           {
                             fputs("\\vspace{-1ex}\n\\begin{list}{}{} \\item\n", tex_file);
+                            if (name->lineno_flag)
+                            {
+                              fputs("\\resetlinenumber[1]\n", tex_file);
+                              fputs("\\begin{internallinenumbers}\n", tex_file);
+                            }
                             extra_scraps = 0;
                             copy_scrap(tex_file, TRUE, name);
-                            fputs("{\\NWsep}\n\\end{list}\n", tex_file);
+                            fputs("{\\NWsep}\n", tex_file);
+                            if (name->lineno_flag)
+                              fputs("\\\n\\end{internallinenumbers}\n", tex_file);
+                            fputs("\\end{list}\n", tex_file);
                           }
                           /* Begin the cross-reference environment */
                           {
@@ -166,7 +174,35 @@ void write_tex(file_name, tex_name, sector)
               case 'D': big_definition = TRUE;
               case 'q':
               case 'd': {
+                          /* Parse line numbering flag */
+                          int lineno_flag = FALSE;
+                          int space = ' ';
+                          if (c == 'd' || c == 'D')
+                          {
+                            int cc1 = source_get();
+                            if (cc1 == '+') {
+                              int cc2 = source_get();
+                              if (cc2 == 'n')
+                              {
+                                lineno_flag = TRUE;
+                                source_ungetc(&space);
+                              }
+                              else
+                              {
+                                source_ungetc(&cc2);
+                              }
+                            }
+                            else if (cc1 == 'n') {
+                              lineno_flag = TRUE;
+                              source_ungetc(&space);
+                            }
+                            else 
+                              source_ungetc(&cc1);
+                          }
+                          
                           Name *name = collect_macro_name();
+                          if (c == 'd' || c == 'D')
+                            name->lineno_flag = lineno_flag;
                           int first;
 
                           /* Begin the scrap environment */
@@ -225,9 +261,17 @@ void write_tex(file_name, tex_name, sector)
                           /* Fill in the middle of the scrap environment */
                           {
                             fputs("\\vspace{-1ex}\n\\begin{list}{}{} \\item\n", tex_file);
+                            if (name->lineno_flag)
+                            {
+                              fputs("\\resetlinenumber[1]\n", tex_file);
+                              fputs("\\begin{internallinenumbers}\n", tex_file);
+                            }
                             extra_scraps = 0;
                             copy_scrap(tex_file, TRUE, name);
-                            fputs("{\\NWsep}\n\\end{list}\n", tex_file);
+                            fputs("{\\NWsep}\n", tex_file);
+                            if (name->lineno_flag)
+                              fputs("\\\n\\end{internallinenumbers}\n", tex_file);
+                            fputs("\\end{list}\n", tex_file);
                           }
                           /* Begin the cross-reference environment */
                           {
@@ -336,7 +380,7 @@ void write_tex(file_name, tex_name, sector)
                            /* Get label from */
                            char  label_name[MAX_NAME_LEN];
                            char * p = label_name;
-                           while (c = source_get(), c != nw_char) /* Here is 148c-01 */
+                           while (c = source_get(), c != nw_char) /* Here is 149a-01 */
                               *p++ = c;
                            *p = '\0';
                            c = source_get();
@@ -487,7 +531,7 @@ void initialise_delimit_scrap_array() {
   int i,j;
   for(i = 0; i < 3; i++) {
     for(j = 0; j < 5; j++) {
-      if((delimit_scrap[i][j] = strdup(orig_delimit_scrap[i][j])) == NULL) {
+      if((delimit_scrap[i][j] = _strdup(orig_delimit_scrap[i][j])) == NULL) {
         fprintf(stderr, "Not enough memory for string allocation\n");
         exit(EXIT_FAILURE);
       }
@@ -497,12 +541,12 @@ void initialise_delimit_scrap_array() {
   /* replace verb by lstinline */
   if (listings_flag) {
     free(delimit_scrap[0][0]);
-    if((delimit_scrap[0][0]=strdup("\\lstinline@")) == NULL) {
+    if((delimit_scrap[0][0]=_strdup("\\lstinline@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }
     free(delimit_scrap[0][2]);
-    if((delimit_scrap[0][2]=strdup("@{\\tt @}\\lstinline@")) == NULL) {
+    if((delimit_scrap[0][2]=_strdup("@{\\tt @}\\lstinline@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }
@@ -572,7 +616,7 @@ static void copy_scrap(file, prefix, name)
                               /* Get label from */
                               char  label_name[MAX_NAME_LEN];
                               char * p = label_name;
-                              while (c = source_get(), c != nw_char) /* Here is 148c-01 */
+                              while (c = source_get(), c != nw_char) /* Here is 149a-01 */
                                  *p++ = c;
                               *p = '\0';
                               c = source_get();

@@ -97,7 +97,7 @@
 %\usepackage{html}
 
 \usepackage{listings}
-
+\usepackage{lineno}
 \usepackage{color}
 \definecolor{linkcolor}{rgb}{0, 0, 0.7}
 
@@ -129,7 +129,7 @@ urlcolor={linkcolor}%
 \setlength{\textwidth}{6.5in}
 \setlength{\marginparwidth}{0.5in}
 
-\title{Nuweb Version 1.60.1 \\ A Simple Literate Programming Tool}
+\title{Nuweb Version 1.60.2 \\ A Simple Literate Programming Tool}
 \date{}
 \author{Preston Briggs\thanks{This work has been supported by ARPA,
 through ONR grant N00014-91-J-1989.}
@@ -1554,12 +1554,43 @@ We go through the same steps for both file names and fragment names.
 }@}
 
 
-@d Build fragment definition
+@dn Build fragment definition
 @{{
+  @<Parse line numbering flag@>
   Name *name = collect_macro_name();
+  if (c == 'd' || c == 'D')
+    name->lineno_flag = lineno_flag;
   int scrap = collect_scrap();
   @<Add \verb|scrap| to...@>
 }@}
+
+
+@dn Parse line numbering flag
+@{int lineno_flag = FALSE;
+int space = ' ';
+if (c == 'd' || c == 'D')
+{
+  int cc1 = source_get();
+  if (cc1 == '+') {
+    int cc2 = source_get();
+    if (cc2 == 'n')
+    {
+      lineno_flag = TRUE;
+      source_ungetc(&space);
+    }
+    else
+    {
+      source_ungetc(&cc2);
+    }
+  }
+  else if (cc1 == 'n') {
+    lineno_flag = TRUE;
+    source_ungetc(&space);
+  }
+  else 
+    source_ungetc(&cc1);
+}
+@}
 
 
 Since a file or fragment may be defined by many scraps, we maintain them
@@ -2309,7 +2340,10 @@ might want to use italics or bold face in the midst of the name.
 
 @d Write macro definition
 @{{
+  @<Parse line numbering flag@>
   Name *name = collect_macro_name();
+  if (c == 'd' || c == 'D')
+    name->lineno_flag = lineno_flag;
   int first;
 
   @<Begin the scrap environment@>
@@ -2418,9 +2452,17 @@ empirically; they may be adjusted to taste.
 @d Fill in the middle of the scrap environment
 @{{
   fputs("\\vspace{-1ex}\n\\begin{list}{}{} \\item\n", tex_file);
+  if (name->lineno_flag)
+  {
+    fputs("\\resetlinenumber[1]\n", tex_file);
+    fputs("\\begin{internallinenumbers}\n", tex_file);
+  }
   extra_scraps = 0;
   copy_scrap(tex_file, TRUE, name);
-  fputs("{\\NWsep}\n\\end{list}\n", tex_file);
+  fputs("{\\NWsep}\n", tex_file);
+  if (name->lineno_flag)
+    fputs("\\\n\\end{internallinenumbers}\n", tex_file);
+  fputs("\\end{list}\n", tex_file);
 }@}
 
 \newpage
@@ -2585,7 +2627,7 @@ command.
   int i,j;
   for(i = 0; i < 3; i++) {
     for(j = 0; j < 5; j++) {
-      if((delimit_scrap[i][j] = strdup(orig_delimit_scrap[i][j])) == NULL) {
+      if((delimit_scrap[i][j] = _strdup(orig_delimit_scrap[i][j])) == NULL) {
         fprintf(stderr, "Not enough memory for string allocation\n");
         exit(EXIT_FAILURE);
       }
@@ -2595,12 +2637,12 @@ command.
   /* replace verb by lstinline */
   if (listings_flag) {
     free(delimit_scrap[0][0]);
-    if((delimit_scrap[0][0]=strdup("\\lstinline@@")) == NULL) {
+    if((delimit_scrap[0][0]=_strdup("\\lstinline@@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }
     free(delimit_scrap[0][2]);
-    if((delimit_scrap[0][2]=strdup("@@{\\tt @@}\\lstinline@@")) == NULL) {
+    if((delimit_scrap[0][2]=_strdup("@@{\\tt @@}\\lstinline@@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }
@@ -3416,7 +3458,10 @@ I've factored the common parts out into separate scraps.
 
 @d Write HTML macro definition
 @{{
+  @<Parse line numbering flag@>
   Name *name = collect_macro_name();
+  if (c == 'd' || c == 'D')
+    name->lineno_flag = lineno_flag;
   @<Begin HTML scrap environment@>
   @<Write HTML macro declaration@>
   scraps++;
@@ -4507,7 +4552,7 @@ extern int is_first_scrap();
 }@}
 
 @d Add user identifier use
-@{name = name_add(&user_names, new_name, sector);
+@{name = name_add(&user_names, new_name, sector, FALSE);
 if (!name->uses || name->uses->scrap != current_scrap) {
   Scrap_Node *use = (Scrap_Node *) arena_getmem(sizeof(Scrap_Node));
   use->scrap = current_scrap;
@@ -4517,7 +4562,7 @@ if (!name->uses || name->uses->scrap != current_scrap) {
 }@}
 
 @d Add user identifier definition
-@{name = name_add(&user_names, new_name, sector);
+@{name = name_add(&user_names, new_name, sector, FALSE);
 if (!name->defs || name->defs->scrap != current_scrap) {
   Scrap_Node *def = (Scrap_Node *) arena_getmem(sizeof(Scrap_Node));
   def->scrap = current_scrap;
@@ -5176,6 +5221,7 @@ while (@1 < scraps && scrap_array(@1).page == -1);
   char tab_flag;
   char indent_flag;
   char debug_flag;
+  char lineno_flag;
   unsigned char comment_flag;
   unsigned char sector;
 } Name;
@@ -5253,10 +5299,11 @@ static int compare(x, y)
 
 static char * found_name = NULL;
 
-Name *prefix_add(rt, spelling, sector)
+Name *prefix_add(rt, spelling, sector, lineno_flag)
      Name **rt;
      char *spelling;
      unsigned char sector;
+     char lineno_flag;
 {
   Name *node = *rt;
   int cmp;
@@ -5393,10 +5440,11 @@ them to be considered for the alphabetical ordering.
 @}
 
 @o names.c -cc
-@{Name *name_add(rt, spelling, sector)
+@{Name *name_add(rt, spelling, sector, lineno_flag)
      Name **rt;
      char *spelling;
      unsigned char sector;
+     char lineno_flag;
 {
   Name *node = *rt;
   while (node) {
@@ -5446,6 +5494,7 @@ them to be considered for the alphabetical ordering.
   node->tab_flag = TRUE;
   node->indent_flag = TRUE;
   node->debug_flag = FALSE;
+  node->lineno_flag = lineno_flag;
   node->comment_flag = 0;
   node->sector = sector;
   *rt = node;
@@ -5476,7 +5525,7 @@ skipping white space until we reach scrap.
   }
   *p = '\0';
   /* File names are always global. */
-  new_name = name_add(&file_names, name, 0);
+  new_name = name_add(&file_names, name, 0, FALSE);
   @<Handle optional per-file flags@>
   c2 = source_get();
   if (c != nw_char || (c2 != '{' && c2 != '(' && c2 != '[')) {
@@ -5550,6 +5599,7 @@ Name terminated by \verb+\n+ or \verb+@@{+; but keep skipping until \verb+@@{+
   int start_line = source_line;
   int c = source_get(), c2;
   unsigned char sector = current_sector;
+  char lineno_flag = FALSE;
 
   if (c == '+') {
     sector = 0;
@@ -5653,7 +5703,7 @@ while ((c = source_get()) != EOF) {
     exit(-1);
   }
   *p = '\0';
-  node = prefix_add(&macro_names, name, sector);
+  node = prefix_add(&macro_names, name, sector, lineno_flag);
 }@}
 
 @d Skip until scrap...
@@ -5668,6 +5718,7 @@ while ((c = source_get()) != EOF) {
     exit(-1);
   }
   @<Cleanup and install name@>
+  node->lineno_flag = lineno_flag;
   return install_args(node, argc, arg);
 }@}
 
@@ -5718,6 +5769,7 @@ Terminated by \verb+@@>+
   unsigned char sector = current_sector;
   Arglist * head = NULL;
   Arglist ** tail = &head;
+  char lineno_flag = FALSE;
 
   if (c == '+')
   {
@@ -6484,7 +6536,7 @@ static int op_char(c)
   int len = strlen(name->spelling);
   char first = name->spelling[0];
   char last = name->spelling[len - 1];
-  char prev = prev_char(reader, len);
+  unsigned char prev = prev_char(reader, len);
   if (sym_char(last) && sym_char(post)) return TRUE;
   if (sym_char(first) && sym_char(prev)) return TRUE;
   if (op_char(last) && op_char(post)) return TRUE;

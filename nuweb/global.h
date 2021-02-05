@@ -33,6 +33,7 @@ typedef struct name {
   char tab_flag;
   char indent_flag;
   char debug_flag;
+  char lineno_flag;
   unsigned char comment_flag;
   unsigned char sector;
 } Name;

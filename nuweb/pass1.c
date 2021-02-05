@@ -43,7 +43,35 @@ void pass1(file_name)
             case 'q': quoted = 1;
             case 'D':
             case 'd': {
+                        /* Parse line numbering flag */
+                        int lineno_flag = FALSE;
+                        int space = ' ';
+                        if (c == 'd' || c == 'D')
+                        {
+                          int cc1 = source_get();
+                          if (cc1 == '+') {
+                            int cc2 = source_get();
+                            if (cc2 == 'n')
+                            {
+                              lineno_flag = TRUE;
+                              source_ungetc(&space);
+                            }
+                            else
+                            {
+                              source_ungetc(&cc2);
+                            }
+                          }
+                          else if (cc1 == 'n') {
+                            lineno_flag = TRUE;
+                            source_ungetc(&space);
+                          }
+                          else 
+                            source_ungetc(&cc1);
+                        }
+                        
                         Name *name = collect_macro_name();
+                        if (c == 'd' || c == 'D')
+                          name->lineno_flag = lineno_flag;
                         int scrap = collect_scrap();
                         /* Add \verb|scrap| to \verb|name|'s definition list */
                         {
