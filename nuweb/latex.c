@@ -541,12 +541,12 @@ void initialise_delimit_scrap_array() {
   /* replace verb by lstinline */
   if (listings_flag) {
     free(delimit_scrap[0][0]);
-    if((delimit_scrap[0][0]=_strdup("\\lstinline@")) == NULL) {
+    if((delimit_scrap[0][0] = _strdup("\\lstinline@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }
     free(delimit_scrap[0][2]);
-    if((delimit_scrap[0][2]=_strdup("@{\\tt @}\\lstinline@")) == NULL) {
+    if((delimit_scrap[0][2] = _strdup("@{\\tt @}\\lstinline@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }

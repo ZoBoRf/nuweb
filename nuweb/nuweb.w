@@ -1283,7 +1283,7 @@ Print a warning if setting the program's locale fails.
   /* set it */
   if (s!=NULL)
     if(setlocale(LC_CTYPE, s)==NULL)
-      fprintf(stderr, "Setting locale failed\n");
+      fprintf(stderr, "setlocale(LC_CTYPE,\"%s\") failed\n", s);
 }
 @}
 
@@ -2649,12 +2649,12 @@ command.
   /* replace verb by lstinline */
   if (listings_flag) {
     free(delimit_scrap[0][0]);
-    if((delimit_scrap[0][0]=_strdup("\\lstinline@@")) == NULL) {
+    if((delimit_scrap[0][0] = _strdup("\\lstinline@@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }
     free(delimit_scrap[0][2]);
-    if((delimit_scrap[0][2]=_strdup("@@{\\tt @@}\\lstinline@@")) == NULL) {
+    if((delimit_scrap[0][2] = _strdup("@@{\\tt @@}\\lstinline@@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }

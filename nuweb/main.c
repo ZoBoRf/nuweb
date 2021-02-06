@@ -116,6 +116,10 @@ HasValue:;
   /* Set locale information */
   
   {
+  #if 1
+    if(setlocale(LC_ALL, "")==NULL)
+      fprintf(stderr, "setlocale(LC_ALL,\"\") failed\n"); 
+  #else
     /* try to get locale information */
     char *s=getenv("LC_CTYPE");
     if (s==NULL) s=getenv("LC_ALL");
@@ -123,7 +127,8 @@ HasValue:;
     /* set it */
     if (s!=NULL)
       if(setlocale(LC_CTYPE, s)==NULL)
-        fprintf(stderr, "Setting locale failed\n");
+        fprintf(stderr, "setlocale(LC_CTYPE,\"%s\") failed\n", s);
+  #endif
   }
   
   initialise_delimit_scrap_array();
