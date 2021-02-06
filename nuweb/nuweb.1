@@ -1,4 +1,4 @@
-.TH NUWEB 1 "local 3/22/95"
+.TH NUWEB 1 "local 2021-02-06"
 .SH NAME
 Nuweb, a literate programming tool
 .SH SYNOPSIS
@@ -24,7 +24,7 @@ produces,
 source for typeset documentation.
 .SH COMMAND LINE OPTIONS
 .br
-\fB-t\fP Suppresses generation of the {\tt .tex} file.
+\fB-t\fP Suppresses generation of the \fB.tex\fP file.
 .br
 \fB-o\fP Suppresses generation of the output files.
 .br
@@ -70,7 +70,11 @@ Files and fragments are defined with the following commands:
 .br
 @d \fIfragment-name scrap\fP. Where scrap is smallar than one page.
 .br
+@dn \fIfragment-name scrap\fP. Like @d except with line numbering.
+.br
 @D \fIfragment-name scrap\fP. Where scrap is bigger than one page.
+.br
+@Dn \fIfragment-name scrap\fP. Like @D except with line numbering.
 .PP
 @q \fIfragment-name scrap\fP. Where scrap is smallar than one page.
 The scrap is not expanded in the output, allowing you to construct
@@ -90,7 +94,7 @@ with the -l flag, LaTeX listing package.
 .br
 \fB@[\fP...\fB@]\fP for LaTeX paragraph mode formatting, and
 .br
-\fB@(\fP...\fB@)\fP for LaTeX math mode formmating.
+\fB@(\fP...\fB@)\fP for LaTeX math mode formating.
 .br
 Any amount of whitespace
 (including carriage returns) may appear between a name and the
@@ -122,7 +126,7 @@ supresses the indentation of fragments (useful for \fBFortran\fR).
 \fB-t\fP option makes \fInuweb\fP
 copy tabs untouched from input to output.
 .br
-\fB-c\fIx\fP Include comments in the output file.
+\fB-c\fP\fIx\fP Include comments in the output file.
 \fIx\fP may be \fBc\fP for C-style comments, \fB+\fP for C++ and
 \fBp\fP for perl and similar.
 .PP
@@ -130,7 +134,7 @@ copy tabs untouched from input to output.
 .br
 @@    Causes a single ``at-sign'' to be copied into the output.
 .br
-@\_    Causes the text between it and the next {\tt @\_} to be made bold
+@_    Causes the text between it and the next \fB@_\fP to be made bold
         (for keywords, etc.) in the formatted document
 .br
 @%     Comments out a line so that it doesn't appear in the output.

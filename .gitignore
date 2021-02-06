@@ -64,3 +64,5 @@ nuweb/vs/x64/
 nuweb/vs/x64/*.user
 nuweb/tmp/
 nuweb/tmp2/
+manpage/*.aux
+manpage/*.log

@@ -330,6 +330,10 @@ Files and fragments are defined with the following commands:
   name is terminated by whitespace.
 \item[{\tt @@d} {\em fragment-name scrap\/}] Define a fragment. The
   fragment name is terminated by a return or the beginning of a scrap.
+\item[{\tt @@dn} {\em fragment-name scrap\/}] Same as before except that 
+  the scrap is output with line numbering. 
+  For this to work, you must include \verb|\usepackage{lineno}| in the 
+  document's preamble.
 \item[{\tt @@q} {\em fragment-name scrap\/}] Define a fragment. The
   fragment name is terminated by a return or the beginning of a scrap.
   This a quoted fragment.
@@ -979,7 +983,7 @@ void show_usage(char *command_name)
 {
   fprintf(stderr, "\nNuweb Version 1.60.2. "
                     "A Simple Literate Programming Tool.");
-  fprintf(stderr, "\nUsage is: %s [-cdnostvx] "
+  fprintf(stderr, "\nUsage is: %s [-cdnorstvx] "
                   "[-I path] [-V version] "
                   "[-h options] [-p path] file...\n",
           command_name);
@@ -2460,6 +2464,10 @@ The interesting things here are the $\diamond$ inserted at the end of
 each scrap and the various spacing commands. The diamond helps to
 clearly indicate the end of a scrap. The spacing commands were derived
 empirically; they may be adjusted to taste.
+
+If the scrap is marked to be output with line numbering,
+the \verb|internallinenumbers| environment provided by \verb|lineno| \LaTeX{}
+package will be used here.
 
 @d Fill in the middle of the scrap environment
 @{{
@@ -5236,7 +5244,7 @@ while (@1 < scraps && scrap_array(@1).page == -1);
   unsigned char comment_flag;
   unsigned char sector;
 } Name;
-@| Name @}
+@| Name lineno_flag @}
 
 @d Global variable dec...
 @{extern Name *file_names;
@@ -6774,7 +6782,7 @@ back to the first empty chunk.
 
 Here is the UNIX man page for nuweb:
 
-@O nuweb.1 @{.TH NUWEB 1 "local 3/22/95"
+@O nuweb.1 @{.TH NUWEB 1 "local 2021-02-06"
 .SH NAME
 Nuweb, a literate programming tool
 .SH SYNOPSIS
@@ -6800,7 +6808,7 @@ produces,
 source for typeset documentation.
 .SH COMMAND LINE OPTIONS
 .br
-\fB-t\fP Suppresses generation of the {\tt .tex} file.
+\fB-t\fP Suppresses generation of the \fB.tex\fP file.
 .br
 \fB-o\fP Suppresses generation of the output files.
 .br
@@ -6846,7 +6854,11 @@ Files and fragments are defined with the following commands:
 .br
 @@d \fIfragment-name scrap\fP. Where scrap is smallar than one page.
 .br
+@@dn \fIfragment-name scrap\fP. Like @@d except with line numbering.
+.br
 @@D \fIfragment-name scrap\fP. Where scrap is bigger than one page.
+.br
+@@Dn \fIfragment-name scrap\fP. Like @@D except with line numbering.
 .PP
 @@q \fIfragment-name scrap\fP. Where scrap is smallar than one page.
 The scrap is not expanded in the output, allowing you to construct
@@ -6866,7 +6878,7 @@ with the -l flag, LaTeX listing package.
 .br
 \fB@@[\fP...\fB@@]\fP for LaTeX paragraph mode formatting, and
 .br
-\fB@@(\fP...\fB@@)\fP for LaTeX math mode formmating.
+\fB@@(\fP...\fB@@)\fP for LaTeX math mode formating.
 .br
 Any amount of whitespace
 (including carriage returns) may appear between a name and the
@@ -6898,7 +6910,7 @@ supresses the indentation of fragments (useful for \fBFortran\fR).
 \fB-t\fP option makes \fInuweb\fP
 copy tabs untouched from input to output.
 .br
-\fB-c\fIx\fP Include comments in the output file.
+\fB-c\fP\fIx\fP Include comments in the output file.
 \fIx\fP may be \fBc\fP for C-style comments, \fB+\fP for C++ and
 \fBp\fP for perl and similar.
 .PP
@@ -6906,7 +6918,7 @@ copy tabs untouched from input to output.
 .br
 @@@@    Causes a single ``at-sign'' to be copied into the output.
 .br
-@@\_    Causes the text between it and the next {\tt @@\_} to be made bold
+@@_    Causes the text between it and the next \fB@@_\fP to be made bold
         (for keywords, etc.) in the formatted document
 .br
 @@%     Comments out a line so that it doesn't appear in the output.

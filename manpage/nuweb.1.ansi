@@ -1,0 +1,133 @@
+NUWEB(1)                                                 NUWEB(1)
+
+
+
+[1mNAME[0m
+       Nuweb, a literate programming tool
+
+[1mSYNOPSIS[0m
+       [1mnuweb[0m
+       [1mnuweb [22m[options] [file] ...
+
+[1mDESCRIPTION[0m
+       [4mNuweb[24m  is  a  literate  programming tool like Knuth's [4mWEB,[0m
+       only simpler.  A [4mnuweb[24m file contains program  source  code
+       interleaved  with  documentation.   When  [4mnuweb[24m is given a
+       [4mnuweb[24m file, it writes the program file(s), and  also  pro-
+       duces, [4mLaTeX[24m source for typeset documentation.
+
+[1mCOMMAND LINE OPTIONS[0m
+       [1m-t [22mSuppresses generation of the [1m.tex [22mfile.
+       [1m-o [22mSuppresses generation of the output files.
+       [1m-d [22mList dangling identifier references in indexes.
+       [1m-c [22mForces output files to overwrite old files of the same
+         name without comparing for equality first.
+       [1m-v [22mThe verbose flag. Forces output of progress reports.
+       [1m-n [22mForces sequential numbering of scraps (instead of page
+         numbers).
+       [1m-s [22mDoesn't print list of scraps making up file at end of
+         each  scrap.   [1m-p path [22mPrepend path to the filenames for
+       all the output files.  [1m-V string [22mProvide  the  string  for
+       replacement  of  the  @v  operation. This is intended as a
+       means for including version information in generated  out-
+       put.   [1m-x  [22mInclude  cross-references in comments in output
+       files.  [1m-h options [22mTurn on hyperlinks using  the  hyperref
+       package  of  LaTeX and provide the options to the package.
+       [1m-r [22mTurn on hyperlinks using the hyperref package of LaTeX,
+       with  the package options being in the text.  [1m-I path [22mPro-
+       vide a directory to search for included  files.  This  may
+       appear several times.
+
+
+[1mFORMAT OF NUWEB FILES[0m
+       A  [4mnuweb[24m file contains mostly ordinary [4mLaTeX.[24m  The file is
+       read and copied to output (.tex file) unless a [4mnuweb[24m  com-
+       mand  is  encountered.  All  [4mnuweb[24m  commands start with an
+       ``at-sign'' (@).  Files and fragments are defined with the
+       following commands:
+
+       @o [4mfile-name[24m [4mflags[24m  [4mscrap[24m  where scrap is smaller than one
+       page.
+       @O [4mfile-name[24m [4mflags[24m  [4mscrap[24m  where scrap is bigger than  one
+       page.
+       @d  [4mfragment-name[24m  [4mscrap[24m.  Where scrap is smallar than one
+       page.
+       @dn [4mfragment-name[24m [4mscrap[24m. Like @d except with line  number-
+       ing.
+       @D  [4mfragment-name[24m  [4mscrap[24m.  Where  scrap is bigger than one
+       page.
+       @Dn [4mfragment-name[24m [4mscrap[24m. Like @D except with line  number-
+       ing.
+
+       @q  [4mfragment-name[24m  [4mscrap[24m.  Where scrap is smallar than one
+       page.  The scrap is not expanded in the  output,  allowing
+       you  to  construct  output  files which can, perhaps after
+       further processing, be input to [4mnuweb.[0m
+       @Q [4mfragment-name[24m [4mscrap[24m. Where scrap  is  bigger  than  one
+       page.  Likewise.
+
+       Scraps  have  specific  begin and end markers; which begin
+       and end marker you use determines how the  scrap  will  be
+       typeset in the .tex file:
+       [1m@{[22m...[1m@}  [22mfor verbatim "terminal style" formatting or, with
+       the -l flag, LaTeX listing package.
+       [1m@[[22m...[1m@] [22mfor LaTeX paragraph mode formatting, and
+       [1m@([22m...[1m@) [22mfor LaTeX math mode formating.
+       Any amount of whitespace (including carriage returns)  may
+       appear between a name and the begining of a scrap.
+
+       Several  code/file  scraps  may  have the same name; [4mnuweb[0m
+       concatenates their definitions to produce a single  scrap.
+       Code  scrap  definitions are like macro definitions; [4mnuweb[0m
+       extracts a program by expanding one scrap.  The definition
+       of  that  scrap contains references to other scraps, which
+       are themselves expanded, and so  on.   [4mNuweb[24m's  output  is
+       readable;  it preserves the indentation of expanded scraps
+       with respect to the scraps in which they appear.
+
+
+[1mPER FILE OPTIONS[0m
+       When defining an  output  file,  the  programmer  has  the
+       option of using flags to control the output.
+
+       [1m-d  [22moption,  [4mNuweb[24m  will  emit  line number indications at
+       scrap boundaries.
+       [1m-i [22moption, [4mNuweb[24m supresses the  indentation  of  fragments
+       (useful for [1mFortran[22m).
+       [1m-t  [22moption  makes  [4mnuweb[24m copy tabs untouched from input to
+       output.
+       [1m-c[4m[22mx[24m Include comments in the output file.  [4mx[24m may be  [1mc  [22mfor
+       C-style comments, [1m+ [22mfor C++ and [1mp [22mfor perl and similar.
+
+
+[1mMINOR COMMANDS[0m
+       @@     Causes  a  single ``at-sign'' to be copied into the
+       output.
+       @_    Causes the text between it and the  next  [1m@_  [22mto  be
+       made bold
+               (for keywords, etc.) in the formatted document
+       @%      Comments  out  a line so that it doesn't appear in
+       the output.
+       @i     [1mfilename [22mcauses the file named to be included.
+       @f     Creates an index of output files.
+       @m     Creates an index of fragments.
+       @u     Creates an index of user-specified identifiers.
+
+       To mark an identifier for inclusion in the index, it  must
+       be  mentioned  at  the end of the scrap it was defined in.
+       The line starts with @| and ends with  the  [1mend  of  scrap[0m
+       mark [1m@}[22m.
+
+
+[1mERROR MESSAGES[0m
+[1mBUGS[0m
+[1mAUTHOR[0m
+       Preston Briggs.  Internet address [1mpreston@cs.rice.edu[22m.
+
+[1mMAINTAINER[0m
+       Simon Wright Internet address [1msimon@pushface.org[0m
+       Keith Harwood Internet address [1mKeith.Harwood@vitalmis.com[0m
+
+
+
+                         local 2021-02-06                NUWEB(1)
