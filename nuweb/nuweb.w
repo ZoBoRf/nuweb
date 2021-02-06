@@ -377,7 +377,7 @@ but don't appear in any code output.
   carriage returns.  This scrap will be typeset in verbatim mode. Using
   the \texttt{-l} option will cause the program to typeset the scrap with
   the help of \LaTeX's \texttt{listings} package.
-\item[\tt @@[{\em anything\/}@@]] where the scrap body includes every
+\item[\tt @@[{\em anything\/}@@{\tt]}] where the scrap body includes every
   character in {\em anything\/}---all the blanks, all the tabs, all the
   carriage returns.  This scrap will be typeset in paragraph mode, allowing
   sections of \TeX\ documents to be scraps, but still  be prettyprinted
@@ -2082,7 +2082,7 @@ argument list for a fragment.
 @}
 
 
-\section{Writing the Latex File} \label{latex-file}
+\section{Writing the \LaTeX{} File} \label{latex-file}
 
 The second pass (invoked via a call to \verb|write_tex|) copies most of
 the text from the source file straight into a \verb|.tex| file.
@@ -4315,7 +4315,7 @@ extern int is_first_scrap();
       putc('?', file);
     else
       fputs(", ?", file);
-    @<Warn (only once) about needing to rerun after Latex@>
+    @<Warn (only once) about needing to rerun after \LaTeX@>
   }
   if (first>=0)
   *page = scrap_array(num).page;
@@ -4348,7 +4348,7 @@ extern int is_first_scrap();
 @d Warn (only once) about needing to...
 @{{
   if (!already_warned) {
-    fprintf(stderr, "%s: you'll need to rerun nuweb after running latex\n",
+    fprintf(stderr, "%s: you'll need to rerun nuweb after running LaTeX\n",
             command_name);
     already_warned = TRUE;
   }

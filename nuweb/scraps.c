@@ -96,10 +96,10 @@ void write_scrap_ref(file, num, first, page)
       putc('?', file);
     else
       fputs(", ?", file);
-    /* Warn (only once) about needing to rerun after Latex */
+    /* Warn (only once) about needing to rerun after \LaTeX */
     {
       if (!already_warned) {
-        fprintf(stderr, "%s: you'll need to rerun nuweb after running latex\n",
+        fprintf(stderr, "%s: you'll need to rerun nuweb after running LaTeX\n",
                 command_name);
         already_warned = TRUE;
       }
@@ -1149,10 +1149,10 @@ void collect_numbers(aux_name)
             if (scrap_number < scraps)
               scrap_array(scrap_number).page = page_number;
             else
-              /* Warn (only once) about needing to rerun after Latex */
+              /* Warn (only once) about needing to rerun after \LaTeX */
               {
                 if (!already_warned) {
-                  fprintf(stderr, "%s: you'll need to rerun nuweb after running latex\n",
+                  fprintf(stderr, "%s: you'll need to rerun nuweb after running LaTeX\n",
                           command_name);
                   already_warned = TRUE;
                 }
