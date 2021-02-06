@@ -1,6 +1,17 @@
 #include "global.h"
 
 #include <stdlib.h>
+
+void show_usage(char *command_name)
+{
+  fprintf(stderr, "\nNuweb Version 1.60.2. "
+                    "A Simple Literate Programming Tool.");
+  fprintf(stderr, "\nUsage is: %s [-cdnostvx] "
+                  "[-I path] [-V version] "
+                  "[-h options] [-p path] file...\n",
+          command_name);
+}
+ 
 int main(argc, argv)
      int argc;
      char **argv;
@@ -46,10 +57,7 @@ int main(argc, argv)
                       break;
             default:  fprintf(stderr, "%s: unexpected argument ignored.  ",
                               command_name);
-                      fprintf(stderr, "Usage is: %s [-cdnostvx] "
-                            "[-I path] [-V version] "
-                            "[-h options] [-p path] file...\n",
-                              command_name);
+                      show_usage(command_name);
                       break;
           }
           c = *s++;
@@ -123,7 +131,7 @@ HasValue:;
   {
     if (arg >= argc) {
       fprintf(stderr, "%s: expected a file name.  ", command_name);
-      fprintf(stderr, "Usage is: %s [-cnotv] [-p path] file-name...\n", command_name);
+      show_usage(command_name);
       exit(-1);
     }
     do {

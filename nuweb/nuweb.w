@@ -971,12 +971,27 @@ Finally, for best portability, I seem to need a file containing
 
 \section{The Main Routine} \label{main-routine}
 
+@o main.c -cc
+@{
+#include <stdlib.h>
+
+void show_usage(char *command_name)
+{
+  fprintf(stderr, "\nNuweb Version 1.60.2. "
+                    "A Simple Literate Programming Tool.");
+  fprintf(stderr, "\nUsage is: %s [-cdnostvx] "
+                  "[-I path] [-V version] "
+                  "[-h options] [-p path] file...\n",
+          command_name);
+}
+@| show_usage @}
+
+
 The main routine is quite simple in structure.
 It wades through the optional command-line arguments,
 then handles any files listed on the command line.
 @o main.c -cc
-@{
-#include <stdlib.h>
+@{ 
 int main(argc, argv)
      int argc;
      char **argv;
@@ -1195,10 +1210,7 @@ and also avoids ambiguity about which value goes with which flag.
                 break;
       default:  fprintf(stderr, "%s: unexpected argument ignored.  ",
                         command_name);
-                fprintf(stderr, "Usage is: %s [-cdnostvx] "
-                      "[-I path] [-V version] "
-                      "[-h options] [-p path] file...\n",
-                        command_name);
+                show_usage(command_name);
                 break;
     }
     c = *s++;
@@ -1284,7 +1296,7 @@ the usage convention.
 @{{
   if (arg >= argc) {
     fprintf(stderr, "%s: expected a file name.  ", command_name);
-    fprintf(stderr, "Usage is: %s [-cnotv] [-p path] file-name...\n", command_name);
+    show_usage(command_name);
     exit(-1);
   }
   do {
@@ -4749,7 +4761,6 @@ a->next = next;@}
 
 @d Check for end of scrap name
 @{{
-  Name *pn;
   c = pop(manager);
   @<Check for macro parameters@>
 }@}
