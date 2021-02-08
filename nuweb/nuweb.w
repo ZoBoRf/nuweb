@@ -2166,6 +2166,7 @@ fputs("\\newcommand{\\NWtxtIdentsUsed}{Uses:}\n", tex_file);
 fputs("\\newcommand{\\NWtxtIdentsNotUsed}{Never used}\n", tex_file);
 fputs("\\newcommand{\\NWtxtIdentsDefed}{Defines:}\n", tex_file);
 fputs("\\newcommand{\\NWsep}{${\\diamond}$}\n", tex_file);
+fputs("\\providecommand{\\NWendSep}{\\vspace{4ex}}\n", tex_file);
 fputs("\\newcommand{\\NWnotglobal}{(not defined globally)}\n", tex_file);
 fputs("\\newcommand{\\NWuseHyperlinks}{", tex_file);
 if (hyperoptions[0] != '\0')
@@ -2456,7 +2457,7 @@ inBlock = TRUE;@}
 @{fputs("\\par\\vspace{\\baselineskip}\n",  tex_file);@}
 
 @d End block
-@{fputs("\\end{minipage}\\vspace{4ex}\n",  tex_file);
+@{fputs("\\end{minipage}\\NWendSep\n",  tex_file);
 fputs("\\end{flushleft}\n", tex_file);
 inBlock = FALSE;@}
 
@@ -2498,7 +2499,7 @@ a scrap will not be indented. Again, this is a matter of personal taste.
 @{{
   scraps += extra_scraps;
   if (big_definition)
-    fputs("\\vspace{4ex}\n\\end{flushleft}\n", tex_file);
+    fputs("\\NWendSep\n\\end{flushleft}\n", tex_file);
   else
   {
      @<End block@>
@@ -3318,7 +3319,7 @@ for (j = 1; j < @2; j++)
   }
 }@}
 
-\section{Writing the LaTeX File with HTML Scraps} \label{html-file}
+\section{Writing the \LaTeX{} File with HTML Scraps} \label{html-file}
 
 The HTML generated is patterned closely upon the {\LaTeX} generated in
 the previous section.\footnote{\relax While writing this section, I

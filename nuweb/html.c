@@ -32,6 +32,7 @@ void write_html(file_name, html_name)
   fputs("\\newcommand{\\NWtxtIdentsNotUsed}{Never used}\n", tex_file);
   fputs("\\newcommand{\\NWtxtIdentsDefed}{Defines:}\n", tex_file);
   fputs("\\newcommand{\\NWsep}{${\\diamond}$}\n", tex_file);
+  fputs("\\providecommand{\\NWendSep}{\\vspace{4ex}}\n", tex_file);
   fputs("\\newcommand{\\NWnotglobal}{(not defined globally)}\n", tex_file);
   fputs("\\newcommand{\\NWuseHyperlinks}{", tex_file);
   if (hyperoptions[0] != '\0')

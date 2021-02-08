@@ -38,6 +38,7 @@ void write_tex(file_name, tex_name, sector)
     fputs("\\newcommand{\\NWtxtIdentsNotUsed}{Never used}\n", tex_file);
     fputs("\\newcommand{\\NWtxtIdentsDefed}{Defines:}\n", tex_file);
     fputs("\\newcommand{\\NWsep}{${\\diamond}$}\n", tex_file);
+    fputs("\\providecommand{\\NWendSep}{\\vspace{4ex}}\n", tex_file);
     fputs("\\newcommand{\\NWnotglobal}{(not defined globally)}\n", tex_file);
     fputs("\\newcommand{\\NWuseHyperlinks}{", tex_file);
     if (hyperoptions[0] != '\0')
@@ -75,7 +76,7 @@ void write_tex(file_name, tex_name, sector)
                               if (inBlock)
                               {
                                  /* End block */
-                                 fputs("\\end{minipage}\\vspace{4ex}\n",  tex_file);
+                                 fputs("\\end{minipage}\\NWendSep\n",  tex_file);
                                  fputs("\\end{flushleft}\n", tex_file);
                                  inBlock = FALSE;
                               }
@@ -156,11 +157,11 @@ void write_tex(file_name, tex_name, sector)
                           {
                             scraps += extra_scraps;
                             if (big_definition)
-                              fputs("\\vspace{4ex}\n\\end{flushleft}\n", tex_file);
+                              fputs("\\NWendSep\n\\end{flushleft}\n", tex_file);
                             else
                             {
                                /* End block */
-                               fputs("\\end{minipage}\\vspace{4ex}\n",  tex_file);
+                               fputs("\\end{minipage}\\NWendSep\n",  tex_file);
                                fputs("\\end{flushleft}\n", tex_file);
                                inBlock = FALSE;
                             }
@@ -212,7 +213,7 @@ void write_tex(file_name, tex_name, sector)
                               if (inBlock)
                               {
                                  /* End block */
-                                 fputs("\\end{minipage}\\vspace{4ex}\n",  tex_file);
+                                 fputs("\\end{minipage}\\NWendSep\n",  tex_file);
                                  fputs("\\end{flushleft}\n", tex_file);
                                  inBlock = FALSE;
                               }
@@ -322,11 +323,11 @@ void write_tex(file_name, tex_name, sector)
                           {
                             scraps += extra_scraps;
                             if (big_definition)
-                              fputs("\\vspace{4ex}\n\\end{flushleft}\n", tex_file);
+                              fputs("\\NWendSep\n\\end{flushleft}\n", tex_file);
                             else
                             {
                                /* End block */
-                               fputs("\\end{minipage}\\vspace{4ex}\n",  tex_file);
+                               fputs("\\end{minipage}\\NWendSep\n",  tex_file);
                                fputs("\\end{flushleft}\n", tex_file);
                                inBlock = FALSE;
                             }
@@ -392,7 +393,7 @@ void write_tex(file_name, tex_name, sector)
               case 'c': if (inBlock)
                         {
                            /* End block */
-                           fputs("\\end{minipage}\\vspace{4ex}\n",  tex_file);
+                           fputs("\\end{minipage}\\NWendSep\n",  tex_file);
                            fputs("\\end{flushleft}\n", tex_file);
                            inBlock = FALSE;
                         }
