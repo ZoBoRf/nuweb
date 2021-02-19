@@ -1575,7 +1575,10 @@ We go through the same steps for both file names and fragment names.
   @<Parse line numbering flag@>
   Name *name = collect_macro_name();
   if (c == 'd' || c == 'D')
+  {
     name->lineno_flag = lineno_flag;
+    name->lineno_mode = lineno_mode;
+  }
   int scrap = collect_scrap();
   @<Add \verb|scrap| to...@>
 }@}
@@ -1583,24 +1586,34 @@ We go through the same steps for both file names and fragment names.
 
 @dn Parse line numbering flag
 @{int lineno_flag = FALSE;
+int lineno_mode = 'r';
 int space = ' ';
 if (c == 'd' || c == 'D')
 {
   int cc1 = source_get();
   if (cc1 == '+') {
     int cc2 = source_get();
-    if (cc2 == 'n')
+    if (cc2 == 'n' || cc2 == 'N')
     {
       lineno_flag = TRUE;
+      if (cc2 == 'N')
+        lineno_mode = 'c';
       source_ungetc(&space);
     }
     else
     {
       source_ungetc(&cc2);
     }
-  }
-  else if (cc1 == 'n') {
+  }@}
+
+Here we split the source code to demonstarte the
+continuos line numbering betweeen scraps.
+
+@dN Parse line numbering flag
+@{else if (cc1 == 'n' || cc1 == 'N') {
     lineno_flag = TRUE;
+    if (cc1 == 'N')
+      lineno_mode = 'c';
     source_ungetc(&space);
   }
   else 
@@ -2360,7 +2373,10 @@ might want to use italics or bold face in the midst of the name.
   @<Parse line numbering flag@>
   Name *name = collect_macro_name();
   if (c == 'd' || c == 'D')
+  {
     name->lineno_flag = lineno_flag;
+    name->lineno_mode = lineno_mode;
+  }
   int first;
 
   @<Begin the scrap environment@>
@@ -2475,7 +2491,8 @@ package will be used here.
   fputs("\\vspace{-1ex}\n\\begin{list}{}{} \\item\n", tex_file);
   if (name->lineno_flag)
   {
-    fputs("\\resetlinenumber[1]\n", tex_file);
+    if (name->lineno_mode == 'r') // reset line number
+      fputs("\\resetlinenumber[1]\n", tex_file);
     fputs("\\begin{internallinenumbers}\n", tex_file);
   }
   extra_scraps = 0;
@@ -3482,7 +3499,10 @@ I've factored the common parts out into separate scraps.
   @<Parse line numbering flag@>
   Name *name = collect_macro_name();
   if (c == 'd' || c == 'D')
+  {
     name->lineno_flag = lineno_flag;
+    name->lineno_mode = lineno_mode;
+  }
   @<Begin HTML scrap environment@>
   @<Write HTML macro declaration@>
   scraps++;
@@ -5241,11 +5261,12 @@ while (@1 < scraps && scrap_array(@1).page == -1);
   char tab_flag;
   char indent_flag;
   char debug_flag;
-  char lineno_flag;
+  char lineno_flag; // TRUE: show line limbers, FALSE: don't show line numbers
+  char lineno_mode; // 'r': reset line numbers, 'c': continue line numbers
   unsigned char comment_flag;
   unsigned char sector;
 } Name;
-@| Name lineno_flag @}
+@| Name lineno_flag lineno_mode @}
 
 @d Global variable dec...
 @{extern Name *file_names;
@@ -5319,11 +5340,12 @@ static int compare(x, y)
 
 static char * found_name = NULL;
 
-Name *prefix_add(rt, spelling, sector, lineno_flag)
+Name *prefix_add(rt, spelling, sector, lineno_flag, lineno_mode)
      Name **rt;
      char *spelling;
      unsigned char sector;
      char lineno_flag;
+     char lineno_mode;
 {
   Name *node = *rt;
   int cmp;
@@ -5460,11 +5482,12 @@ them to be considered for the alphabetical ordering.
 @}
 
 @o names.c -cc
-@{Name *name_add(rt, spelling, sector, lineno_flag)
+@{Name *name_add(rt, spelling, sector, lineno_flag, lineno_mode)
      Name **rt;
      char *spelling;
      unsigned char sector;
      char lineno_flag;
+     char lineno_mode;
 {
   Name *node = *rt;
   while (node) {
@@ -5515,6 +5538,7 @@ them to be considered for the alphabetical ordering.
   node->indent_flag = TRUE;
   node->debug_flag = FALSE;
   node->lineno_flag = lineno_flag;
+  node->lineno_mode = lineno_mode;
   node->comment_flag = 0;
   node->sector = sector;
   *rt = node;
@@ -5620,6 +5644,7 @@ Name terminated by \verb+\n+ or \verb+@@{+; but keep skipping until \verb+@@{+
   int c = source_get(), c2;
   unsigned char sector = current_sector;
   char lineno_flag = FALSE;
+  char lineno_mode = 'r';
 
   if (c == '+') {
     sector = 0;
@@ -5723,7 +5748,7 @@ while ((c = source_get()) != EOF) {
     exit(-1);
   }
   *p = '\0';
-  node = prefix_add(&macro_names, name, sector, lineno_flag);
+  node = prefix_add(&macro_names, name, sector, lineno_flag, lineno_mode);
 }@}
 
 @d Skip until scrap...
@@ -5739,6 +5764,7 @@ while ((c = source_get()) != EOF) {
   }
   @<Cleanup and install name@>
   node->lineno_flag = lineno_flag;
+  node->lineno_mode = lineno_mode;
   return install_args(node, argc, arg);
 }@}
 
@@ -5790,6 +5816,7 @@ Terminated by \verb+@@>+
   Arglist * head = NULL;
   Arglist ** tail = &head;
   char lineno_flag = FALSE;
+  char lineno_mode = 'r';
 
   if (c == '+')
   {

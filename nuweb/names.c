@@ -37,11 +37,12 @@ static int ambiguous_prefix();
 
 static char * found_name = NULL;
 
-Name *prefix_add(rt, spelling, sector, lineno_flag)
+Name *prefix_add(rt, spelling, sector, lineno_flag, lineno_mode)
      Name **rt;
      char *spelling;
      unsigned char sector;
      char lineno_flag;
+     char lineno_mode;
 {
   Name *node = *rt;
   int cmp;
@@ -101,6 +102,7 @@ Name *prefix_add(rt, spelling, sector, lineno_flag)
     node->indent_flag = TRUE;
     node->debug_flag = FALSE;
     node->lineno_flag = lineno_flag;
+    node->lineno_mode = lineno_mode;
     node->comment_flag = 0;
     node->sector = sector;
     *rt = node;
@@ -167,11 +169,12 @@ int robs_strcmp(char* x, char* y)
       return -2;
    return cmp;
 }
-Name *name_add(rt, spelling, sector, lineno_flag)
+Name *name_add(rt, spelling, sector, lineno_flag, lineno_mode)
      Name **rt;
      char *spelling;
      unsigned char sector;
      char lineno_flag;
+     char lineno_mode;
 {
   Name *node = *rt;
   while (node) {
@@ -217,6 +220,7 @@ Name *name_add(rt, spelling, sector, lineno_flag)
     node->indent_flag = TRUE;
     node->debug_flag = FALSE;
     node->lineno_flag = lineno_flag;
+    node->lineno_mode = lineno_mode;
     node->comment_flag = 0;
     node->sector = sector;
     *rt = node;
@@ -301,6 +305,7 @@ Name *collect_macro_name()
   int c = source_get(), c2;
   unsigned char sector = current_sector;
   char lineno_flag = FALSE;
+  char lineno_mode = 'r';
 
   if (c == '+') {
     sector = 0;
@@ -341,9 +346,10 @@ Name *collect_macro_name()
                        exit(-1);
                      }
                      *p = '\0';
-                     node = prefix_add(&macro_names, name, sector, lineno_flag);
+                     node = prefix_add(&macro_names, name, sector, lineno_flag, lineno_mode);
                    }
                    node->lineno_flag = lineno_flag;
+                   node->lineno_mode = lineno_mode;
                    return install_args(node, argc, arg);
                  }
       default:
@@ -368,7 +374,7 @@ Name *collect_macro_name()
                                exit(-1);
                              }
                              *p = '\0';
-                             node = prefix_add(&macro_names, name, sector, lineno_flag);
+                             node = prefix_add(&macro_names, name, sector, lineno_flag, lineno_mode);
                            }
                           return install_args(node, argc, arg);
                  case '\'': arg[argc] = argp;
@@ -446,6 +452,7 @@ Arglist * collect_scrap_name(int current_scrap)
   Arglist * head = NULL;
   Arglist ** tail = &head;
   char lineno_flag = FALSE;
+  char lineno_mode = 'r';
 
   if (c == '+')
   {
@@ -552,7 +559,7 @@ Arglist * collect_scrap_name(int current_scrap)
                          exit(-1);
                        }
                        *p = '\0';
-                       node = prefix_add(&macro_names, name, sector, lineno_flag);
+                       node = prefix_add(&macro_names, name, sector, lineno_flag, lineno_mode);
                      }
                      return buildArglist(node, head);
                  case '>':
@@ -571,7 +578,7 @@ Arglist * collect_scrap_name(int current_scrap)
                          exit(-1);
                        }
                        *p = '\0';
-                       node = prefix_add(&macro_names, name, sector, lineno_flag);
+                       node = prefix_add(&macro_names, name, sector, lineno_flag, lineno_mode);
                      }
                      return buildArglist(node, head);
 

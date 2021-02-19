@@ -33,7 +33,8 @@ typedef struct name {
   char tab_flag;
   char indent_flag;
   char debug_flag;
-  char lineno_flag;
+  char lineno_flag; // TRUE: show line limbers, FALSE: don't show line numbers
+  char lineno_mode; // 'r': reset line numbers, 'c': continue line numbers
   unsigned char comment_flag;
   unsigned char sector;
 } Name;

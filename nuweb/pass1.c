@@ -45,24 +45,28 @@ void pass1(file_name)
             case 'd': {
                         /* Parse line numbering flag */
                         int lineno_flag = FALSE;
+                        int lineno_mode = 'r';
                         int space = ' ';
                         if (c == 'd' || c == 'D')
                         {
                           int cc1 = source_get();
                           if (cc1 == '+') {
                             int cc2 = source_get();
-                            if (cc2 == 'n')
+                            if (cc2 == 'n' || cc2 == 'N')
                             {
                               lineno_flag = TRUE;
+                              if (cc2 == 'N')
+                                lineno_mode = 'c';
                               source_ungetc(&space);
                             }
                             else
                             {
                               source_ungetc(&cc2);
                             }
-                          }
-                          else if (cc1 == 'n') {
+                          }else if (cc1 == 'n' || cc1 == 'N') {
                             lineno_flag = TRUE;
+                            if (cc1 == 'N')
+                              lineno_mode = 'c';
                             source_ungetc(&space);
                           }
                           else 
@@ -71,7 +75,10 @@ void pass1(file_name)
                         
                         Name *name = collect_macro_name();
                         if (c == 'd' || c == 'D')
+                        {
                           name->lineno_flag = lineno_flag;
+                          name->lineno_mode = lineno_mode;
+                        }
                         int scrap = collect_scrap();
                         /* Add \verb|scrap| to \verb|name|'s definition list */
                         {

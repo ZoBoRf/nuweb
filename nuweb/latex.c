@@ -113,7 +113,8 @@ void write_tex(file_name, tex_name, sector)
                             fputs("\\vspace{-1ex}\n\\begin{list}{}{} \\item\n", tex_file);
                             if (name->lineno_flag)
                             {
-                              fputs("\\resetlinenumber[1]\n", tex_file);
+                              if (name->lineno_mode == 'r') // reset line number
+                                fputs("\\resetlinenumber[1]\n", tex_file);
                               fputs("\\begin{internallinenumbers}\n", tex_file);
                             }
                             extra_scraps = 0;
@@ -177,24 +178,28 @@ void write_tex(file_name, tex_name, sector)
               case 'd': {
                           /* Parse line numbering flag */
                           int lineno_flag = FALSE;
+                          int lineno_mode = 'r';
                           int space = ' ';
                           if (c == 'd' || c == 'D')
                           {
                             int cc1 = source_get();
                             if (cc1 == '+') {
                               int cc2 = source_get();
-                              if (cc2 == 'n')
+                              if (cc2 == 'n' || cc2 == 'N')
                               {
                                 lineno_flag = TRUE;
+                                if (cc2 == 'N')
+                                  lineno_mode = 'c';
                                 source_ungetc(&space);
                               }
                               else
                               {
                                 source_ungetc(&cc2);
                               }
-                            }
-                            else if (cc1 == 'n') {
+                            }else if (cc1 == 'n' || cc1 == 'N') {
                               lineno_flag = TRUE;
+                              if (cc1 == 'N')
+                                lineno_mode = 'c';
                               source_ungetc(&space);
                             }
                             else 
@@ -203,7 +208,10 @@ void write_tex(file_name, tex_name, sector)
                           
                           Name *name = collect_macro_name();
                           if (c == 'd' || c == 'D')
+                          {
                             name->lineno_flag = lineno_flag;
+                            name->lineno_mode = lineno_mode;
+                          }
                           int first;
 
                           /* Begin the scrap environment */
@@ -264,7 +272,8 @@ void write_tex(file_name, tex_name, sector)
                             fputs("\\vspace{-1ex}\n\\begin{list}{}{} \\item\n", tex_file);
                             if (name->lineno_flag)
                             {
-                              fputs("\\resetlinenumber[1]\n", tex_file);
+                              if (name->lineno_mode == 'r') // reset line number
+                                fputs("\\resetlinenumber[1]\n", tex_file);
                               fputs("\\begin{internallinenumbers}\n", tex_file);
                             }
                             extra_scraps = 0;
@@ -381,7 +390,7 @@ void write_tex(file_name, tex_name, sector)
                            /* Get label from */
                            char  label_name[MAX_NAME_LEN];
                            char * p = label_name;
-                           while (c = source_get(), c != nw_char) /* Here is 151a-01 */
+                           while (c = source_get(), c != nw_char) /* Here is ?-01 */
                               *p++ = c;
                            *p = '\0';
                            c = source_get();
@@ -617,7 +626,7 @@ static void copy_scrap(file, prefix, name)
                               /* Get label from */
                               char  label_name[MAX_NAME_LEN];
                               char * p = label_name;
-                              while (c = source_get(), c != nw_char) /* Here is 151a-01 */
+                              while (c = source_get(), c != nw_char) /* Here is ?-01 */
                                  *p++ = c;
                               *p = '\0';
                               c = source_get();
