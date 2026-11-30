@@ -87,6 +87,7 @@ cat > test.expected.tex <<"EOF"
 \newcommand{\NWtxtIdentsNotUsed}{Never used}
 \newcommand{\NWtxtIdentsDefed}{Defines:}
 \newcommand{\NWsep}{${\diamond}$}
+\providecommand{\NWendSep}{\vspace{4ex}}
 \newcommand{\NWnotglobal}{(not defined globally)}
 \newcommand{\NWuseHyperlinks}{}
 \documentclass{article}
@@ -107,7 +108,7 @@ Here is a macro that defines something.
 \item \NWtxtIdentsDefed\nobreak\  \verb@anything@\nobreak\ \NWlink{nuweb1b}{1b}, \verb@something@\nobreak\ \NWlink{nuweb1c}{1c}.
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 Here is a macro that uses an argument
 \begin{flushleft} \small
@@ -126,12 +127,12 @@ Here is a macro that uses an argument
 \item \NWtxtIdentsUsed\nobreak\  \verb@anything@\nobreak\ \NWlink{nuweb1a}{1a}.
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 Now use the something in an argument
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap3}\raggedright\small
-\NWtarget{nuweb1c}{} \verb@"test.c"@\nobreak\ {\footnotesize {1c}}$\equiv$
+\NWtarget{nuweb1c}{} \verb@"test.c"@\nobreak\ {\footnotesize {1c}}$\,\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@@\\
@@ -145,7 +146,7 @@ Now use the something in an argument
 \item \NWtxtIdentsUsed\nobreak\  \verb@something@\nobreak\ \NWlink{nuweb1a}{1a}.
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 \end{document}
 EOF

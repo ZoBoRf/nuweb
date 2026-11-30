@@ -90,6 +90,7 @@ cat > test.expected.tex <<"EOF"
 \newcommand{\NWtxtIdentsNotUsed}{Never used}
 \newcommand{\NWtxtIdentsDefed}{Defines:}
 \newcommand{\NWsep}{${\diamond}$}
+\providecommand{\NWendSep}{\vspace{4ex}}
 \newcommand{\NWnotglobal}{(not defined globally)}
 \newcommand{\NWuseHyperlinks}{}
 \documentclass{article}
@@ -124,7 +125,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 Test in-text \verb@@$\langle\,${\itshape Sort \verb@key@ of size \verb@n@ for \verb@ordering@}\nobreak\ {\footnotesize \NWlink{nuweb?}{?}}$\,\rangle$\verb@@ usage.
 \end{document}

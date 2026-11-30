@@ -72,6 +72,7 @@ cat > test.expected.tex <<"EOF"
 \newcommand{\NWtxtIdentsNotUsed}{Never used}
 \newcommand{\NWtxtIdentsDefed}{Defines:}
 \newcommand{\NWsep}{${\diamond}$}
+\providecommand{\NWendSep}{\vspace{4ex}}
 \newcommand{\NWnotglobal}{(not defined globally)}
 \newcommand{\NWuseHyperlinks}{}
 \begin{flushleft} \small
@@ -89,7 +90,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 
 {\small\begin{list}{}{\setlength{\itemsep}{-\parsep}\setlength{\itemindent}{-\leftmargin}}

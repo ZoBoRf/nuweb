@@ -94,6 +94,7 @@ cat > test.expected.tex <<"EOF"
 \newcommand{\NWtxtIdentsNotUsed}{Never used}
 \newcommand{\NWtxtIdentsDefed}{Defines:}
 \newcommand{\NWsep}{${\diamond}$}
+\providecommand{\NWendSep}{\vspace{4ex}}
 \newcommand{\NWnotglobal}{(not defined globally)}
 \newcommand{\NWuseHyperlinks}{}
 \documentclass{article}
@@ -113,7 +114,7 @@ need line-breaking.
 
 \par\vspace{\baselineskip}
 \label{scrap1}\raggedright\small
-\NWtarget{nuweb?}{} \verb@"test.c"@\nobreak\ {\footnotesize {?}}$\equiv$
+\NWtarget{nuweb?}{} \verb@"test.c"@\nobreak\ {\footnotesize {?}}$\,\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@Here is some stuff.@\\
@@ -129,14 +130,14 @@ need line-breaking.
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 \begin{flushleft} \small
 \begin{minipage}{\linewidth} This is another block comment that shouldn't end in a
 newline. (So long as its length is right.
 \par\vspace{\baselineskip}
 \label{scrap2}\raggedright\small
-\NWtarget{nuweb?}{} \verb@"test.c"@\nobreak\ {\footnotesize {?}}$\equiv$
+\NWtarget{nuweb?}{} \verb@"test.c"@\nobreak\ {\footnotesize {?}}$\,\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@This --@\hbox{\sffamily\slshape (Comment)}\verb@-- is where it is used.@\\
@@ -149,7 +150,7 @@ newline. (So long as its length is right.
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 \end{document}
 EOF

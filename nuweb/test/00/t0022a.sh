@@ -79,6 +79,7 @@ cat > test.expected.tex <<"EOF"
 \newcommand{\NWtxtIdentsNotUsed}{Never used}
 \newcommand{\NWtxtIdentsDefed}{Defines:}
 \newcommand{\NWsep}{${\diamond}$}
+\providecommand{\NWendSep}{\vspace{4ex}}
 \newcommand{\NWnotglobal}{(not defined globally)}
 \newcommand{\NWuseHyperlinks}{}
 \documentclass{article}

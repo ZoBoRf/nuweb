@@ -122,13 +122,14 @@ cat > test.expected.tex <<"EOF"
 \newcommand{\NWtxtIdentsNotUsed}{Never used}
 \newcommand{\NWtxtIdentsDefed}{Defines:}
 \newcommand{\NWsep}{${\diamond}$}
+\providecommand{\NWendSep}{\vspace{4ex}}
 \newcommand{\NWnotglobal}{(not defined globally)}
 \newcommand{\NWuseHyperlinks}{}
 \documentclass{article}
 \begin{document}
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap1}\raggedright\small
-\NWtarget{nuweb1a}{} \verb@"test.actual.c"@\nobreak\ {\footnotesize {1a}}$\equiv$
+\NWtarget{nuweb1a}{} \verb@"test.actual.c"@\nobreak\ {\footnotesize {1a}}$\,\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@ First use in global@\\
@@ -142,7 +143,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap2}\raggedright\small
@@ -160,7 +161,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 
 \begin{flushleft} \small
@@ -178,11 +179,11 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap4}\raggedright\small
-\NWtarget{nuweb1d}{} \verb@"test.actual.c"@\nobreak\ {\footnotesize {1d}}$\equiv$
+\NWtarget{nuweb1d}{} \verb@"test.actual.c"@\nobreak\ {\footnotesize {1d}}$\,\mathrel+\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@Use first local@\\
@@ -197,7 +198,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 
 {\small\begin{list}{}{\setlength{\itemsep}{-\parsep}\setlength{\itemindent}{-\leftmargin}}
@@ -206,7 +207,7 @@ cat > test.expected.tex <<"EOF"
 
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap5}\raggedright\small
-\NWtarget{nuweb1e}{} \verb@"test.actual.c"@\nobreak\ {\footnotesize {1e}}$\equiv$
+\NWtarget{nuweb1e}{} \verb@"test.actual.c"@\nobreak\ {\footnotesize {1e}}$\,\mathrel+\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@Use second local@\\
@@ -220,7 +221,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap6}\raggedright\small
@@ -237,7 +238,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 
 {\small\begin{list}{}{\setlength{\itemsep}{-\parsep}\setlength{\itemindent}{-\leftmargin}}
@@ -246,7 +247,7 @@ cat > test.expected.tex <<"EOF"
 
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap7}\raggedright\small
-\NWtarget{nuweb2a}{} $\langle\,${\itshape Frag 1}\nobreak\ {\footnotesize {2a}}$\,\rangle\equiv$
+\NWtarget{nuweb2a}{} $\langle\,${\itshape Frag 1}\nobreak\ {\footnotesize {2a}}$\,\rangle\,\mathrel+\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@Base sector line two.@\\
@@ -260,7 +261,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 
 \begin{flushleft} \small
@@ -278,11 +279,11 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap9}\raggedright\small
-\NWtarget{nuweb2c}{} \verb@"test.actual.c"@\nobreak\ {\footnotesize {2c}}$\equiv$
+\NWtarget{nuweb2c}{} \verb@"test.actual.c"@\nobreak\ {\footnotesize {2c}}$\,\mathrel+\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@Use second local@\\
@@ -296,7 +297,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 
 {\small\begin{list}{}{\setlength{\itemsep}{-\parsep}\setlength{\itemindent}{-\leftmargin}}
@@ -305,7 +306,7 @@ cat > test.expected.tex <<"EOF"
 
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap10}\raggedright\small
-\NWtarget{nuweb2d}{} $\langle\,${\itshape Frag 1}\nobreak\ {\footnotesize {2d}}$\,\rangle\equiv$
+\NWtarget{nuweb2d}{} $\langle\,${\itshape Frag 1}\nobreak\ {\footnotesize {2d}}$\,\rangle\,\mathrel+\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@Base sector line three.@\\
@@ -319,11 +320,11 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap11}\raggedright\small
-\NWtarget{nuweb2e}{} \verb@"test.actual.c"@\nobreak\ {\footnotesize {2e}}$\equiv$
+\NWtarget{nuweb2e}{} \verb@"test.actual.c"@\nobreak\ {\footnotesize {2e}}$\,\mathrel+\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@ Last use in global@\\
@@ -337,7 +338,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap12}\raggedright\small
@@ -354,7 +355,7 @@ cat > test.expected.tex <<"EOF"
 
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 
 {\small\begin{list}{}{\setlength{\itemsep}{-\parsep}\setlength{\itemindent}{-\leftmargin}}

@@ -81,6 +81,7 @@ cat > test.expected.tex <<"EOF"
 \newcommand{\NWtxtIdentsNotUsed}{Never used}
 \newcommand{\NWtxtIdentsDefed}{Defines:}
 \newcommand{\NWsep}{${\diamond}$}
+\providecommand{\NWendSep}{\vspace{4ex}}
 \newcommand{\NWnotglobal}{(not defined globally)}
 \newcommand{\NWuseHyperlinks}{}
 \documentclass{article}
@@ -88,7 +89,7 @@ cat > test.expected.tex <<"EOF"
 Define a thing.
 \begin{flushleft} \small
 \begin{minipage}{\linewidth}\label{scrap1}\raggedright\small
-\NWtarget{nuweb1a}{} \verb@"test.c"@\nobreak\ {\footnotesize {1a}}$\equiv$
+\NWtarget{nuweb1a}{} \verb@"test.c"@\nobreak\ {\footnotesize {1a}}$\,\equiv$
 \vspace{-1ex}
 \begin{list}{}{} \item
 \mbox{}\verb@This defines ident.@\\
@@ -101,7 +102,7 @@ Define a thing.
 \item \NWtxtIdentsDefed\nobreak\  \verb@ident@\nobreak\ \NWlink{nuweb1b}{1b}.
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 Now use it without it actually appearing in the text.
 
@@ -120,7 +121,7 @@ Now use it without it actually appearing in the text.
 \item \NWtxtIdentsUsed\nobreak\  \verb@ident@\nobreak\ \NWlink{nuweb1a}{1a}.
 \item{}
 \end{list}
-\end{minipage}\vspace{4ex}
+\end{minipage}\NWendSep
 \end{flushleft}
 \end{document}
 EOF
