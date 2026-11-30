@@ -864,6 +864,9 @@ We'll need at least five of the standard system include files.
 #include <ctype.h>
 #include <signal.h>
 #include <locale.h>
+#ifdef _MSC_VER
+#define strdup _strdup /* MSVC name of POSIX strdup */
+#endif
 @| FILE stderr exit fprintf fputs fopen fclose getc putc strlen
 toupper isupper islower isgraph isspace remove malloc size_t
 setlocale getenv @}
@@ -2667,7 +2670,7 @@ command.
   int i,j;
   for(i = 0; i < 3; i++) {
     for(j = 0; j < 5; j++) {
-      if((delimit_scrap[i][j] = _strdup(orig_delimit_scrap[i][j])) == NULL) {
+      if((delimit_scrap[i][j] = strdup(orig_delimit_scrap[i][j])) == NULL) {
         fprintf(stderr, "Not enough memory for string allocation\n");
         exit(EXIT_FAILURE);
       }
@@ -2677,12 +2680,12 @@ command.
   /* replace verb by lstinline */
   if (listings_flag) {
     free(delimit_scrap[0][0]);
-    if((delimit_scrap[0][0] = _strdup("\\lstinline@@")) == NULL) {
+    if((delimit_scrap[0][0] = strdup("\\lstinline@@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }
     free(delimit_scrap[0][2]);
-    if((delimit_scrap[0][2] = _strdup("@@{\\tt @@}\\lstinline@@")) == NULL) {
+    if((delimit_scrap[0][2] = strdup("@@{\\tt @@}\\lstinline@@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }
@@ -4764,9 +4767,11 @@ a->next = next;@}
 {
   char name[MAX_NAME_LEN];
   char *p = name;
-  int sector = pop(manager);
-  int c = pop(manager);
+  int c;
   Arglist * args;
+
+  (void) pop(manager); /* skip the sector */
+  c = pop(manager);
 
   while (c != nw_char) {
     *p++ = c;

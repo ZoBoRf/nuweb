@@ -5,6 +5,9 @@ CFLAGS = -g
 TARGET = nuweb
 VERSION = 1.60
 
+# nuweb binary used to tangle nuweb.w (e.g. make NUWEB=./nuweb.exe on Windows)
+NUWEB = ./$(TARGET)
+
 OBJS = main.o pass1.o latex.o html.o output.o input.o scraps.o names.o \
 	arena.o global.o
 
@@ -21,8 +24,8 @@ DIST = Makefile README nuweb.w nuwebsty.w test htdocs nuweb.el \
 	$(TARGET)doc.tex $(SRCS) $(HDRS) $(BIBS) $(STYS)
 
 %.tex: %.w
-	./nuweb.exe -r $<
-	./nuweb.exe -r $<
+	$(NUWEB) -r $<
+	$(NUWEB) -r $<
 
 %: %.tex
 	latex2html -split 0 $(basename $<)

@@ -539,7 +539,7 @@ void initialise_delimit_scrap_array() {
   int i,j;
   for(i = 0; i < 3; i++) {
     for(j = 0; j < 5; j++) {
-      if((delimit_scrap[i][j] = _strdup(orig_delimit_scrap[i][j])) == NULL) {
+      if((delimit_scrap[i][j] = strdup(orig_delimit_scrap[i][j])) == NULL) {
         fprintf(stderr, "Not enough memory for string allocation\n");
         exit(EXIT_FAILURE);
       }
@@ -549,12 +549,12 @@ void initialise_delimit_scrap_array() {
   /* replace verb by lstinline */
   if (listings_flag) {
     free(delimit_scrap[0][0]);
-    if((delimit_scrap[0][0] = _strdup("\\lstinline@")) == NULL) {
+    if((delimit_scrap[0][0] = strdup("\\lstinline@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }
     free(delimit_scrap[0][2]);
-    if((delimit_scrap[0][2] = _strdup("@{\\tt @}\\lstinline@")) == NULL) {
+    if((delimit_scrap[0][2] = strdup("@{\\tt @}\\lstinline@")) == NULL) {
       fprintf(stderr, "Not enough memory for string allocation\n");
       exit(EXIT_FAILURE);
     }

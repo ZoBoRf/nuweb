@@ -7,6 +7,9 @@
 #include <ctype.h>
 #include <signal.h>
 #include <locale.h>
+#ifdef _MSC_VER
+#define strdup _strdup /* MSVC name of POSIX strdup */
+#endif
 
 /* Type declarations */
 #ifndef FALSE

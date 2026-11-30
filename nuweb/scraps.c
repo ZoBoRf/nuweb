@@ -531,9 +531,11 @@ static Arglist *pop_scrap_name(manager, parameters)
 {
   char name[MAX_NAME_LEN];
   char *p = name;
-  int sector = pop(manager);
-  int c = pop(manager);
+  int c;
   Arglist * args;
+
+  (void) pop(manager); /* skip the sector */
+  c = pop(manager);
 
   while (c != nw_char) {
     *p++ = c;
