@@ -6936,6 +6936,11 @@ will emit line number indications at scrap boundaries.
 .I Nuweb
 supresses the indentation of fragments (useful for \fBFortran\fR).
 .br
+\fB-l\fR option,
+.I Nuweb
+uses the LaTeX \fBlistings\fP package to typeset fragments.
+The package needs to be set up in the source.
+.br
 \fB-t\fP option makes \fInuweb\fP
 copy tabs untouched from input to output.
 .br
