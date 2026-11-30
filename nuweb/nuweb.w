@@ -1595,18 +1595,17 @@ if (c == 'd' || c == 'D')
 {
   int cc1 = source_get();
   if (cc1 == '+') {
-    int cc2 = source_get();
-    if (cc2 == 'n' || cc2 == 'N')
+    /* Only peek after the '+': it must be given back to
+       collect_macro_name (global sector), and only one
+       character can be pushed back. */
+    if (source_peek == 'n' || source_peek == 'N')
     {
+      int cc2 = source_get();
       lineno_flag = TRUE;
       if (cc2 == 'N')
         lineno_mode = 'c';
-      source_ungetc(&space);
     }
-    else
-    {
-      source_ungetc(&cc2);
-    }
+    source_ungetc(&cc1);
   }@}
 
 Here we split the source code to demonstarte the
