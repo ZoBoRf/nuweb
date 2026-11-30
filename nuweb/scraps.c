@@ -1315,7 +1315,7 @@ prev_char(ArgManager * mgr, int n)
       if (k >= 0)
          c = m->scrap->chars[k];
       else if (m->prev)
-         c = m->prev->chars[SLAB_SIZE - k];
+         c = m->prev->chars[SLAB_SIZE + k];
       
    }
 

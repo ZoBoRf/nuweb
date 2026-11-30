@@ -6190,7 +6190,7 @@ else if (a->bgn) {
 if (k >= 0)
    c = m->scrap->chars[k];
 else if (m->prev)
-   c = m->prev->chars[SLAB_SIZE - k];
+   c = m->prev->chars[SLAB_SIZE + k];
 @}
 
 \subsection{Building the Automata}
