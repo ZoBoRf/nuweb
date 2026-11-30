@@ -91,9 +91,9 @@ extern struct incl{char * name; struct incl * next;} * include_list;
                        /* The list of include paths */
 extern int nw_char;
 extern char *command_name;
-unsigned char current_sector;
-unsigned char prev_sector;
-char blockBuff[6400];
+extern unsigned char current_sector;
+extern unsigned char prev_sector;
+extern char blockBuff[6400];
 extern int extra_scraps;
 extern char *source_name;  /* name of the current file */
 extern int source_line;    /* current line in the source file */

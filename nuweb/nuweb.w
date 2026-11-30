@@ -926,7 +926,7 @@ construction of the \verb|.tex| file appropriate for use with {\LaTeX}2HTML
 @o html.c
 @{#include "global.h"
 static int scraps = 1;
-int extra_scraps;
+extern int extra_scraps;
 @}
 
 The code controlling the creation of the output files is in \verb|output.c|
@@ -1544,8 +1544,8 @@ c = source_get();
 @}
 
 @d Global variable declar...
-@{unsigned char current_sector;
-unsigned char prev_sector;
+@{extern unsigned char current_sector;
+extern unsigned char prev_sector;
 @| current_sector prev_sector @}
 
 @d Global variable def...
@@ -1786,6 +1786,10 @@ while ((c = source_get()), c != nw_char && c != EOF)/* Skip */
 source_ungetc(&c);@}
 
 @d Global variable declar...
+@{extern char blockBuff[6400];
+@| blockBuff @}
+
+@d Global variable def...
 @{char blockBuff[6400];
 @| blockBuff @}
 
@@ -2277,11 +2281,9 @@ c = source_get();
    Arglist *a;
    Name *name;
    Arglist * args;
-   char * * inParams;
    a = collect_scrap_name(0);
    name = a->name;
    args = instance(a->args, NULL, NULL, &changed);
-   inParams = name->arg;
    name->mark = TRUE;
    write_scraps(@1, tex_name, name->defs, 0, indent_chars, 0, 0, 1, 0,
          args, name->arg, local_parameters, tex_name);
@@ -2699,7 +2701,6 @@ command.
 @o latex.c -cc
 @{static void write_literal(FILE * tex_file, char * p, int mode)
 {
-   fprintf(tex_file, "", p);
    fputs(delimit_scrap[mode][0], tex_file);
    while (*p!= '\000') {
      if (*p == nw_char)
@@ -2759,8 +2760,6 @@ this function. It updates the scrap formatting directives accordingly.
 @o latex.c
 @{void update_delimit_scrap()
 {
-  static int been_here_before = 0;
-
   /* {}-mode begin */
   if (listings_flag) {
     delimit_scrap[0][0][10] = nw_char;
@@ -3360,7 +3359,6 @@ static void display_scrap_ref();        /* formats a scrap reference */
 static void display_scrap_numbers();    /* formats a list of scrap numbers */
 static void print_scrap_numbers();      /* pluralizes scrap formats list */
 static void format_entry();             /* formats an index entry */
-static void format_file_entry();        /* formats a file index entry */
 static void format_user_entry();
 @}
 
@@ -3934,7 +3932,6 @@ pointed out any during the first pass.
   static char real_name[FILENAME_MAX];
   static int temp_name_count = 0;
   char indent_chars[MAX_INDENT];
-  int temp_file_fd;
   FILE *temp_file;
 
   @< Find a free temporary file @>
@@ -4676,7 +4673,6 @@ add_to_use(Name * name, int current_scrap)
      int n;
      Manager *manager;
 {
-  Slab *scrap = manager->scrap;
   int index = manager->index;
   if (n > index
       && manager->prev != NULL)
@@ -4815,7 +4811,6 @@ a->next = next;@}
   /* This is in file @f */
   int indent = 0;
   int newline = 1;
-  int iter = 0;
   while (defs) {
     @<Copy \verb|defs->scrap| to \verb|file|@>
     defs = defs->next;

@@ -1,12 +1,11 @@
 #include "global.h"
 static int scraps = 1;
-int extra_scraps;
+extern int extra_scraps;
 static void copy_scrap();               /* formats the body of a scrap */
 static void display_scrap_ref();        /* formats a scrap reference */
 static void display_scrap_numbers();    /* formats a list of scrap numbers */
 static void print_scrap_numbers();      /* pluralizes scrap formats list */
 static void format_entry();             /* formats an index entry */
-static void format_file_entry();        /* formats a file index entry */
 static void format_user_entry();
 void write_html(file_name, html_name)
      char *file_name;

@@ -10,7 +10,6 @@ void write_files(files)
       static char real_name[FILENAME_MAX];
       static int temp_name_count = 0;
       char indent_chars[MAX_INDENT];
-      int temp_file_fd;
       FILE *temp_file;
 
       /* Find a free temporary file */

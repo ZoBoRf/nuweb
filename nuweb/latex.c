@@ -373,11 +373,9 @@ void write_tex(file_name, tex_name, sector)
                            Arglist *a;
                            Name *name;
                            Arglist * args;
-                           char * * inParams;
                            a = collect_scrap_name(0);
                            name = a->name;
                            args = instance(a->args, NULL, NULL, &changed);
-                           inParams = name->arg;
                            name->mark = TRUE;
                            write_scraps(tex_file, tex_name, name->defs, 0, indent_chars, 0, 0, 1, 0,
                                  args, name->arg, local_parameters, tex_name);
@@ -390,7 +388,7 @@ void write_tex(file_name, tex_name, sector)
                            /* Get label from */
                            char  label_name[MAX_NAME_LEN];
                            char * p = label_name;
-                           while (c = source_get(), c != nw_char) /* Here is ?-01 */
+                           while (c = source_get(), c != nw_char) /* Here is 153a-01 */
                               *p++ = c;
                            *p = '\0';
                            c = source_get();
@@ -565,7 +563,6 @@ void initialise_delimit_scrap_array() {
 int scrap_type = 0;
 static void write_literal(FILE * tex_file, char * p, int mode)
 {
-   fprintf(tex_file, "", p);
    fputs(delimit_scrap[mode][0], tex_file);
    while (*p!= '\000') {
      if (*p == nw_char)
@@ -626,7 +623,7 @@ static void copy_scrap(file, prefix, name)
                               /* Get label from */
                               char  label_name[MAX_NAME_LEN];
                               char * p = label_name;
-                              while (c = source_get(), c != nw_char) /* Here is ?-01 */
+                              while (c = source_get(), c != nw_char) /* Here is 153a-01 */
                                  *p++ = c;
                               *p = '\0';
                               c = source_get();
@@ -802,8 +799,6 @@ static void copy_scrap(file, prefix, name)
 }
 void update_delimit_scrap()
 {
-  static int been_here_before = 0;
-
   /* {}-mode begin */
   if (listings_flag) {
     delimit_scrap[0][0][10] = nw_char;

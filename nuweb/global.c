@@ -42,6 +42,7 @@ int nw_char='@';
 char *command_name = NULL;
 unsigned char current_sector = 1;
 unsigned char prev_sector = 1;
+char blockBuff[6400];
 char *source_name = NULL;
 int source_line = 0;
 int already_warned = 0;
