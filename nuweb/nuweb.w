@@ -6847,15 +6847,21 @@ source for typeset documentation.
 .br
 \fB-s\fP Doesn't print list of scraps making up file at end of
   each scrap.
+.br
 \fB-p path\fP Prepend path to the filenames for all the output files.
+.br
 \fB-V string\fP Provide the string for replacement of the @@v
 operation. This is intended as a means for including version
 information in generated output.
+.br
 \fB-x\fP Include cross-references in comments in output files.
+.br
 \fB-h options\fP Turn on hyperlinks using the hyperref package of
 LaTeX and provide the options to the package.
+.br
 \fB-r\fP Turn on hyperlinks using the hyperref package of
 LaTeX, with the package options being in the text.
+.br
 \fB-I path\fP Provide a directory to search for included files. This
 may appear several times.
 
@@ -6934,8 +6940,8 @@ supresses the indentation of fragments (useful for \fBFortran\fR).
 copy tabs untouched from input to output.
 .br
 \fB-c\fP\fIx\fP Include comments in the output file.
-\fIx\fP may be \fBc\fP for C-style comments, \fB+\fP for C++ and
-\fBp\fP for perl and similar.
+\fIx\fR may be \fBc\fP for C-style comments, \fB+\fP for C++ and
+\fBp\fP for Perl and similar.
 .PP
 .SH MINOR COMMANDS
 .br
