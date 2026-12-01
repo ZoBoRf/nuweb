@@ -41,6 +41,9 @@ no_result()
 }
 trap \"no_result\" 1 2 3 15
 
+# This test needs pdflatex: no result (instead of a failure) without it.
+command -v pdflatex >/dev/null 2>&1 || { echo "pdflatex not found" 1>&2; no_result; }
+
 mkdir $work
 if test $? -ne 0 ; then no_result; fi
 cd $work

@@ -61,19 +61,22 @@ $(TARGET)doc.tex: $(TARGET).tex
 	sed -e '/^\\ifshowcode$$/,/^\\fi$$/d' $< > $@
 
 check: nuweb
-	@declare -i n=0; \
-        declare -i f=0; \
+	@n=0; f=0; s=0; \
 	for i in test/*/*.sh ; do \
 	  echo "Testing $$i"; \
 	  sh $$i; \
-	  if test $$? -ne 0; \
-	  then echo "         $$i failed" ; \
-	    f+=1; \
+	  r=$$?; \
+	  if test $$r -eq 2; \
+	  then echo "         $$i no result" ; s=$$((s+1)); \
+	  elif test $$r -ne 0; \
+	  then echo "         $$i failed" ; f=$$((f+1)); \
 	  fi; \
-	  n+=1; \
+	  n=$$((n+1)); \
 	done; \
-        echo "$$n done"; \
-        echo "$$f failed"
+	echo "$$n done"; \
+	echo "$$f failed"; \
+	echo "$$s no result (latex/pdflatex not found?)"; \
+	test $$f -eq 0
 
 clean:
 	-rm -f *.o *.tex *.log *.dvi *.pdf *~ *.blg *.lint *.bbl
