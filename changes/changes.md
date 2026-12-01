@@ -33,7 +33,8 @@ Each numbered scrap is wrapped in an `internallinenumbers` environment;
 Only the typeset document is affected, not the output files.
 Documented in the user guide (section "The Major Commands") and the man page.
 
-`nuweb.w` itself uses this to show the code of the feature.
+`nuweb.w` itself uses this: `@dn`/`@dN` for the code of the feature and
+`@Dn` for the long scrap "Format a user index entry".
 
 ## Spacing after scraps: `\NWendSep`
 
@@ -88,4 +89,6 @@ Further fixes:
 - `make check` runs with any POSIX `sh` (was bash-only) and exits non-zero
   on failures. Tests that need `latex`/`pdflatex` report "no result"
   instead of failing when LaTeX is not installed.
-- Result: 35 tests, 0 failed (with LaTeX).
+- New test `t0038a`: line numbering (`@dn`, `@dN`, `@Dn`, `@d+n`, `@d+N`,
+  mixed flags) and that it does not change the output files.
+- Result: 36 tests, 0 failed (with LaTeX).

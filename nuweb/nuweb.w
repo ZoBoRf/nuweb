@@ -1620,8 +1620,8 @@ if (c == 'd' || c == 'D')
     source_ungetc(&cc1);
   }@}
 
-Here we split the source code to demonstarte the
-continuos line numbering betweeen scraps.
+Here we split the source code to demonstrate the
+continuous line numbering between scraps (\verb|@@dN|).
 
 @dN Parse line numbering flag
 @{else if (cc1 == 'n' || cc1 == 'N') {
@@ -3285,8 +3285,10 @@ for (j = 1; j < @2; j++)
 }
 @| format_user_entry @}
 
+This scrap is longer than a page, so it is defined with \verb|@@D|;
+as an example of \verb|@@Dn| it is typeset with line numbers.
 
-@D Format a user index entry
+@Dn Format a user index entry
 @{if (name->sector == sector){
   Scrap_Node *uses = name->uses;
   if ( uses || dangling_flag ) {
