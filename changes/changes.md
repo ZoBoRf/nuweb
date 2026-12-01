@@ -69,7 +69,8 @@ macros), e.g.
   from the per-file to the command-line options (also in the usage
   message).
 - `manpage/go.sh`: renders `nuweb.1` to PDF and text with groff on Linux
-  (replaces `go.cmd`/`go-ansi.cmd`; needs the Debian package `groff`).
+  (needs `groff`; on Windows use WSL or MSYS2). It replaces the old
+  Windows route (`go.cmd`, tr2latex, `troffman.sty`), which was removed.
 
 ## Fixes and portability (2026)
 
