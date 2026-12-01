@@ -3,7 +3,7 @@ CC = gcc
 CFLAGS = -g
 
 TARGET = nuweb
-VERSION = 1.60
+VERSION = 1.64-frob.1
 
 # nuweb binary used to tangle nuweb.w (e.g. make NUWEB=./nuweb.exe on Windows)
 NUWEB = ./$(TARGET)
@@ -25,6 +25,7 @@ DIST = Makefile README nuweb.w nuwebsty.w test htdocs nuweb.el \
 
 %.tex: %.w
 	$(NUWEB) -r $<
+	latex $(basename $<)
 	$(NUWEB) -r $<
 
 %: %.tex
@@ -49,13 +50,18 @@ all:
 	$(MAKE) $(TARGET).tex
 	$(MAKE) $(TARGET)
 
-tar: $(TARGET)doc.tex
+tar: $(TARGET)doc.tex nuweb.pdf nuwebdoc.pdf
+	-rm -rf $(TARGET)-$(VERSION)
 	mkdir $(TARGET)-$(VERSION)
+	cp nuweb*.pdf htdocs/
 	cp -R $(DIST) $(TARGET)-$(VERSION)
+	if [ $$(uname) = Darwin ]; then	\
+	  xattr -c -r $(TARGET)-$(VERSION);	\
+	fi
 	tar -zcf $(TARGET)-$(VERSION).tar.gz $(TARGET)-$(VERSION)
 	rm -rf $(TARGET)-$(VERSION)
 
-distribution: all tar nuweb.pdf nuwebdoc.pdf
+distribution: all tar
 
 $(TARGET)doc.tex: $(TARGET).tex
 	sed -e '/^\\ifshowcode$$/,/^\\fi$$/d' $< > $@
@@ -79,10 +85,10 @@ check: nuweb
 	test $$f -eq 0
 
 clean:
-	-rm -f *.o *.tex *.log *.dvi *.pdf *~ *.blg *.lint *.bbl
+	-rm -f *.o *.tex *.log *.dvi *.pdf *~ *.blg *.lint *.bbl *.aux *.brf *.out *.toc
 
-veryclean:
-	-rm -f *.o *.c *.h *.tex *.log *.dvi *.pdf *~ *.blg *.lint *.bbl
+veryclean: clean
+	-rm -f *.c *.h
 
 view:	$(TARGET).dvi
 	xdvi $(TARGET).dvi

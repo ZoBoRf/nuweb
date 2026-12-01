@@ -1,6 +1,5 @@
-Here's an intermediate version of nuweb.  We've bundled up the web
-source (nuweb.w), the generated .c files and the assorted auxiliary
-files for latex'ing with a Makefile.
+We've bundled up the web source (nuweb.w), the generated .c files and
+the assorted auxiliary files for latex'ing with a Makefile.
 
 Note that it's still not completely portable to every system without
 change.  In particular, it expects file-names to use '/' to delimit
@@ -30,6 +29,29 @@ using LaTeX2HTML.
 
 For the latest version check the SourceForge page:
     http://nuweb.sourceforge.net/
+
+Changes in Version 1.64-frob.1 (fork by Roman Bartke,
+https://github.com/ZoBoRf/nuweb, branch frob):
+Nuweb 1.64 plus line numbering of fragments (@dn, @dN), \NWendSep,
+bold keywords, bug fixes and a complete man page;
+see changes/changes.md in the repository.
+
+Changes in Version 1.64:
+No functional change.
+Include the hypertext-related options in the documentation.
+Export the PDF files to the tar archive.
+
+Changes in Version 1.63:
+No functional change.
+Ensured that the archive contains no extended attributes.
+
+Changes in Version 1.62:
+Worked round issue with large number of scraps, cause obscure;
+see bug #29.
+
+Changes in Version 1.61:
+Moved versioning system to git.
+Corrected link failure with latest GCC, and clang on some systems.
 
 Changes in Version 1.60:
 Made version number consistent between nuweb.w and tag.

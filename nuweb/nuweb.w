@@ -31,6 +31,7 @@
 %
 
 % Notes:
+% For updates after 2011-12-16, notes are in the Git log.
 % Update on 2011-12-16 from Keith Harwood.
 % -- @@s in scrap supresses indent of following fragment expansion
 % -- @@<Name@@> in text is expanded
@@ -129,7 +130,7 @@ urlcolor={linkcolor}%
 \setlength{\textwidth}{6.5in}
 \setlength{\marginparwidth}{0.5in}
 
-\title{Nuweb Version 1.60.2 \\ A Simple Literate Programming Tool}
+\title{Nuweb Version 1.64-frob.1 \\ A Simple Literate Programming Tool}
 \date{}
 \author{Preston Briggs\thanks{This work has been supported by ARPA,
 through ONR grant N00014-91-J-1989.}
@@ -141,10 +142,11 @@ through ONR grant N00014-91-J-1989.}
 \\ Scrap formatting by Marc W. Mengel
 \\ {\sl mengel@@fnal.gov}
 \\
+\\ New-style fragment parameters and tests by Keith Harwood
+\\ {\sl Keith.Harwood@@vitalmis.com}
+\\
 \\ Continuing maintenance by Simon Wright
 \\ {\sl simon@@pushface.org}
-\\ and Keith Harwood
-\\ {\sl Keith.Harwood@@vitalmis.com}
 \\
 \\ Minor enhancements by Roman Bartke
 \\ {\sl ed.fRoBoz@@zoBoRf.de}}
@@ -797,6 +799,11 @@ There are several additional command-line flags:
   are never referenced, in indices, etc.
 \item[\tt -p {\it path}] Prepend \textit{path} to the filenames for
 all the output files.
+\item[\tt -x] Include cross-reference numbers in scrap comments.
+\item[\tt -h {\it options}] Provide options for the hyperref
+package.
+\item[\tt -r] Turn on hyperlinks. You must include the \verb|\usepackage|
+options in the text.
 \item[\tt -l] \label{sec:pretty-print} Use the \texttt{listings}
 package for formatting scraps. Use this if you want to have a
 pretty-printer for your scraps. In order to e.g. have pretty Perl
@@ -814,7 +821,7 @@ options. Be sure to include a \texttt{\char92
 usepackage\{listings\}}
 in your document.
 
-\item[\tt -V \it string] Provide \textit{string} as the
+\item[\tt -V {\it string}] Provide \textit{string} as the
 replacement for the @@v operation.
 \end{description}
 
@@ -936,7 +943,6 @@ recompilation during development.
 We'll need at least five of the standard system include files.
 @d Include files
 @{
-/* #include <fcntl.h> */
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -999,7 +1005,6 @@ construction of the \verb|.tex| file
 @o latex.c -cc
 @{#include "global.h"
 static int scraps = 1;
-int extra_scraps;
 @}
 
 The file \verb|html.c| contains the code controlling the
@@ -1008,7 +1013,6 @@ construction of the \verb|.tex| file appropriate for use with {\LaTeX}2HTML
 @o html.c
 @{#include "global.h"
 static int scraps = 1;
-extern int extra_scraps;
 @}
 
 The code controlling the creation of the output files is in \verb|output.c|
@@ -1063,7 +1067,7 @@ Finally, for best portability, I seem to need a file containing
 
 void show_usage(char *command_name)
 {
-  fprintf(stderr, "\nNuweb Version 1.60.2. "
+  fprintf(stderr, "\nNuweb Version 1.64-frob.1. "
                     "A Simple Literate Programming Tool.");
   fprintf(stderr, "\nUsage is: %s [-cdlnorstvx] "
                   "[-I path] [-V version] "
@@ -1125,12 +1129,13 @@ There are numerous possible command-line arguments:
 \item[\tt -s] Doesn't print list of scraps making up file at end of
   each scrap.
 \item[\tt -x] Include cross-reference numbers in scrap comments.
-\item[\tt -p \it path] Prepend \textit{path} to the filenames for
+\item[\tt -p {\it path}] Prepend \textit{path} to the filenames for
 all the output files.
-\item[\tt -h \it options] Provide options for the hyperref
+\item[\tt -h {\it options}] Provide options for the hyperref
 package.
 \item[\tt -r] Turn on hyperlinks. You must include the |usepackage|
 options in the text.
+\item[\tt -l] Use the \texttt{listings} package for formatting scraps.
 \end{description}
 
 There are two ways to get hyper-links into your documentation. With
@@ -2614,9 +2619,13 @@ a scrap will not be indented. Again, this is a matter of personal taste.
   while (isspace(c));
 }@}
 
-@d Global variable dec...
+@d Global variable declar...
 @{extern int extra_scraps;
-@}
+@| extra_scraps @}
+
+@d Global variable def...
+@{int extra_scraps = 0;
+ @}
 
 @d Write in-text scrap
 @{copy_scrap(tex_file, FALSE, NULL);
@@ -4370,7 +4379,7 @@ typedef struct slab {
   struct slab *next;
   char chars[SLAB_SIZE];
 } Slab;
-@| Slab SLAB_SIZE @}
+@| Slab next SLAB_SIZE @}
 
 @o scraps.c -cc
 @{typedef struct {
@@ -4383,12 +4392,19 @@ typedef struct slab {
   char letter;
   unsigned char sector;
 } ScrapEntry;
-@| ScrapEntry @}
+@| file_name slab uses defs file_line page letter sector ScrapEntry @}
+
+There's some issue with reading the auxiliary file if it has more than 255 lines, so (as a workround only) increase the size of the array of \verb|ScrapEntry|s held in \verb|SCRAP[n]|.
 
 @o scraps.c -cc
-@{static ScrapEntry *SCRAP[256];
+@{
+#define SCRAP_BITS 10
+#define SCRAP_SIZE (1<<SCRAP_BITS)
+#define SCRAP_MASK (SCRAP_SIZE - 1)
+#define SCRAP_SHIFT SCRAP_BITS
+static ScrapEntry *SCRAP[SCRAP_SIZE];
 
-#define scrap_array(i) SCRAP[(i) >> 8][(i) & 255]
+#define scrap_array(i) SCRAP[(i) >> SCRAP_SHIFT][(i) & SCRAP_MASK]
 
 static int scraps;
 int num_scraps()
@@ -4396,7 +4412,7 @@ int num_scraps()
    return scraps;
 };
 @<Forward declarations for scraps.c@>
-@| num_scraps scraps scrap_array SCRAP @}
+@| num_scraps scraps scrap_array SCRAP_BITS SCRAP_SIZE SCRAP_MASK SCRAP_SHIFT SCRAP @}
 
 
 @d Function pro...
@@ -4414,7 +4430,7 @@ extern int is_first_scrap();
 @{void init_scraps()
 {
   scraps = 1;
-  SCRAP[0] = (ScrapEntry *) arena_getmem(256 * sizeof(ScrapEntry));
+  SCRAP[0] = (ScrapEntry *) arena_getmem(SCRAP_SIZE * sizeof(ScrapEntry));
 }
 @| init_scraps @}
 
@@ -4537,8 +4553,8 @@ extern int is_first_scrap();
 @d Create new scrap, managed by \verb|writer|
 @{{
   Slab *scrap = (Slab *) arena_getmem(sizeof(Slab));
-  if ((scraps & 255) == 0)
-    SCRAP[scraps >> 8] = (ScrapEntry *) arena_getmem(256 * sizeof(ScrapEntry));
+  if ((scraps & SCRAP_MASK) == 0)
+    SCRAP[scraps >> SCRAP_SHIFT] = (ScrapEntry *) arena_getmem(SCRAP_SIZE * sizeof(ScrapEntry));
   scrap_array(scraps).slab = scrap;
   scrap_array(scraps).file_name = save_string(source_name);
   scrap_array(scraps).file_line = source_line;
@@ -6135,7 +6151,7 @@ solution~\cite{aho:75}.
 @| Move_Node @}
 
 @o scraps.c -cc
-@{static Goto_Node *root[128];
+@{static Goto_Node *root[256];
 static int max_depth;
 static Goto_Node **depths;
 @| root max_depth depths @}
@@ -6331,11 +6347,11 @@ void search()
   int depth = 2;
   char *p = tree->spelling;
   char c = *p++;
-  Goto_Node *q = root[c];
+  Goto_Node *q = root[(unsigned char)c];
   Name_Node * last;
   if (!q) {
     q = (Goto_Node *) arena_getmem(sizeof(Goto_Node));
-    root[c] = q;
+    root[(unsigned char)c] = q;
     q->moves = NULL;
     q->fail = NULL;
     q->moves = NULL;
@@ -6396,7 +6412,7 @@ void search()
         if (state)
           s->fail = goto_lookup(a, state);
         else
-          s->fail = root[a];
+          s->fail = root[(unsigned char)a];
         if (s->fail) {
           Name_Node *p = s->fail->output;
           while (p) {
@@ -6436,7 +6452,7 @@ void search()
       if (state)
         state = goto_lookup(c, state);
       else
-        state = root[c];
+        state = root[(unsigned char)c];
       @<Skip over at at@>
       @<Skip over a scrap use@>
       @<Skip over a block comment@>
@@ -6904,7 +6920,7 @@ back to the first empty chunk.
 
 Here is the UNIX man page for nuweb:
 
-@O nuweb.1 @{.TH NUWEB 1 "2026-12-01" "nuweb 1.60.2"
+@O nuweb.1 @{.TH NUWEB 1 "2026-12-01" "nuweb 1.64-frob.1"
 .SH NAME
 nuweb \- a literate programming tool
 .SH SYNOPSIS

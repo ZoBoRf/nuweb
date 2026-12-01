@@ -15,9 +15,14 @@ typedef struct {
   char letter;
   unsigned char sector;
 } ScrapEntry;
-static ScrapEntry *SCRAP[256];
 
-#define scrap_array(i) SCRAP[(i) >> 8][(i) & 255]
+#define SCRAP_BITS 10
+#define SCRAP_SIZE (1<<SCRAP_BITS)
+#define SCRAP_MASK (SCRAP_SIZE - 1)
+#define SCRAP_SHIFT SCRAP_BITS
+static ScrapEntry *SCRAP[SCRAP_SIZE];
+
+#define scrap_array(i) SCRAP[(i) >> SCRAP_SHIFT][(i) & SCRAP_MASK]
 
 static int scraps;
 int num_scraps()
@@ -75,7 +80,7 @@ static int scrap_is_in();
 void init_scraps()
 {
   scraps = 1;
-  SCRAP[0] = (ScrapEntry *) arena_getmem(256 * sizeof(ScrapEntry));
+  SCRAP[0] = (ScrapEntry *) arena_getmem(SCRAP_SIZE * sizeof(ScrapEntry));
 }
 void write_scrap_ref(file, num, first, page)
      FILE *file;
@@ -159,8 +164,8 @@ int collect_scrap()
   /* Create new scrap, managed by \verb|writer| */
   {
     Slab *scrap = (Slab *) arena_getmem(sizeof(Slab));
-    if ((scraps & 255) == 0)
-      SCRAP[scraps >> 8] = (ScrapEntry *) arena_getmem(256 * sizeof(ScrapEntry));
+    if ((scraps & SCRAP_MASK) == 0)
+      SCRAP[scraps >> SCRAP_SHIFT] = (ScrapEntry *) arena_getmem(SCRAP_SIZE * sizeof(ScrapEntry));
     scrap_array(scraps).slab = scrap;
     scrap_array(scraps).file_name = save_string(source_name);
     scrap_array(scraps).file_line = source_line;
@@ -331,7 +336,7 @@ int collect_scrap()
                                /* Get label from */
                                char  label_name[MAX_NAME_LEN];
                                char * p = label_name;
-                               while (c = source_get(), c != nw_char) /* Here is 154a-01 */
+                               while (c = source_get(), c != nw_char) /* Here is 155a-01 */
                                   *p++ = c;
                                *p = '\0';
                                c = source_get();
@@ -815,7 +820,7 @@ int write_scraps(file, spelling, defs, global_indent, indent_chars,
                                   /* Get label from */
                                   char  label_name[MAX_NAME_LEN];
                                   char * p = label_name;
-                                  while (c = pop(&reader), c != nw_char) /* Here is 154a-01 */
+                                  while (c = pop(&reader), c != nw_char) /* Here is 155a-01 */
                                      *p++ = c;
                                   *p = '\0';
                                   c = pop(&reader);
@@ -1208,7 +1213,7 @@ typedef struct move_node {
   Goto_Node *state;
   char c;
 } Move_Node;
-static Goto_Node *root[128];
+static Goto_Node *root[256];
 static int max_depth;
 static Goto_Node **depths;
 static Goto_Node *goto_lookup(c, g)
@@ -1350,7 +1355,7 @@ void search()
           if (state)
             s->fail = goto_lookup(a, state);
           else
-            s->fail = root[a];
+            s->fail = root[(unsigned char)a];
           if (s->fail) {
             Name_Node *p = s->fail->output;
             while (p) {
@@ -1386,7 +1391,7 @@ void search()
         if (state)
           state = goto_lookup(c, state);
         else
-          state = root[c];
+          state = root[(unsigned char)c];
         /* Skip over at at */
         if (last == nw_char && c == nw_char)
         {
@@ -1450,11 +1455,11 @@ static void build_gotos(tree)
       int depth = 2;
       char *p = tree->spelling;
       char c = *p++;
-      Goto_Node *q = root[c];
+      Goto_Node *q = root[(unsigned char)c];
       Name_Node * last;
       if (!q) {
         q = (Goto_Node *) arena_getmem(sizeof(Goto_Node));
-        root[c] = q;
+        root[(unsigned char)c] = q;
         q->moves = NULL;
         q->fail = NULL;
         q->moves = NULL;
@@ -1640,7 +1645,7 @@ static int reject_match(name, post, reader)
   if (sym_char(first) && sym_char(prev)) return TRUE;
   if (op_char(last) && op_char(post)) return TRUE;
   if (op_char(first) && op_char(prev)) return TRUE;
-  return FALSE; /* Here is 153b-01 */
+  return FALSE; /* Here is 154b-01 */
 }
 void
 write_label(char label_name[], FILE * file)

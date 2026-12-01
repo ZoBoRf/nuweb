@@ -1,6 +1,5 @@
 #include "global.h"
 static int scraps = 1;
-extern int extra_scraps;
 static void copy_scrap();               /* formats the body of a scrap */
 static void display_scrap_ref();        /* formats a scrap reference */
 static void display_scrap_numbers();    /* formats a list of scrap numbers */

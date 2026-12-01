@@ -1,6 +1,5 @@
 /* Include files */
 
-/* #include <fcntl.h> */
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>

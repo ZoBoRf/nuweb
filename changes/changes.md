@@ -1,7 +1,8 @@
 # Changes made by Roman Bartke
 
-Changes on the `frob` branch compared to nuweb 1.60 (Simon Wright).
-The version string is now **1.60.2**.
+Changes on the `frob` branch compared to nuweb 1.64 (Simon Wright).
+The branch started from 1.60; the upstream changes of 1.61 to 1.64 are
+included. The version string is now **1.64-frob.1**.
 
 ## Different marker for the first and all subsequent scraps of a macro.
 
@@ -51,7 +52,7 @@ macros), e.g.
 ## Smaller changes
 
 - Usage message is printed by a function `show_usage()` and includes the
-  version: `Nuweb Version 1.60.2. A Simple Literate Programming Tool.`
+  version: `Nuweb Version 1.64-frob.1. A Simple Literate Programming Tool.`
 - Clearer warning if setting the locale fails:
   `setlocale(LC_CTYPE,"...") failed`.
 - Man page (`nuweb.1`, generated from `nuweb.w`) documents `@dn`/`@Dn`;
@@ -99,6 +100,25 @@ Further fixes:
 - Portable `strdup` instead of MSVC's `_strdup` (mapped for MSVC only).
 - Makefile: tangles with `$(NUWEB)` (default `./nuweb`; on Windows
   `make NUWEB=./nuweb.exe`) instead of a hard-coded `./nuweb.exe`.
+
+## Upstream 1.61 to 1.64 included (2026)
+
+Simon Wright's releases after 1.60 (SourceForge, `git.code.sf.net/p/nuweb/code`)
+are ported into `nuweb/`:
+
+- More scraps: `SCRAP` blocks hold 1024 entries instead of 256 (upstream bug #29,
+  1.62).
+- The Aho-Corasick identifier search indexes with `unsigned char`
+  (`root[256]`), so identifiers with non-ASCII characters no longer index out
+  of bounds.
+- `extra_scraps` and `blockBuff` defined once (link errors with newer
+  compilers, 1.61; partly done here before).
+- User guide: `-x`, `-h`, `-r` documented; authors list updated.
+- Makefile: `clean` also removes `.aux`, `.brf`, `.out`, `.toc`;
+  `veryclean` builds on `clean`; `latex` runs between the two tangles of
+  `%.tex`; `tar` puts the PDFs into the archive and strips macOS extended
+  attributes.
+- README: upstream's change notes for 1.61 to 1.64.
 
 ## Tests
 

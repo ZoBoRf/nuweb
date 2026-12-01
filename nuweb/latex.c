@@ -1,6 +1,5 @@
 #include "global.h"
 static int scraps = 1;
-int extra_scraps;
 static void copy_scrap();             /* formats the body of a scrap */
 static void print_scrap_numbers();      /* formats a list of scrap numbers */
 static void format_entry();             /* formats an index entry */
@@ -387,7 +386,7 @@ void write_tex(file_name, tex_name, sector)
                            /* Get label from */
                            char  label_name[MAX_NAME_LEN];
                            char * p = label_name;
-                           while (c = source_get(), c != nw_char) /* Here is 154a-01 */
+                           while (c = source_get(), c != nw_char) /* Here is 155a-01 */
                               *p++ = c;
                            *p = '\0';
                            c = source_get();
@@ -622,7 +621,7 @@ static void copy_scrap(file, prefix, name)
                               /* Get label from */
                               char  label_name[MAX_NAME_LEN];
                               char * p = label_name;
-                              while (c = source_get(), c != nw_char) /* Here is 154a-01 */
+                              while (c = source_get(), c != nw_char) /* Here is 155a-01 */
                                  *p++ = c;
                               *p = '\0';
                               c = source_get();
