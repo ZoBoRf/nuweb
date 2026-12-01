@@ -58,6 +58,10 @@ macros), e.g.
   `manpage/` contains rendered versions (PDF, ANSI text) made on Windows.
 - Visual Studio 2019 solution in `nuweb/vs/`.
 - Vim syntax files in `nuweb/vim/`.
+- User guide and man page: `@O`/`@D`/`@Q` (scraps that may break across
+  pages) and the global `@D+`/`@q+`/`@Q+` explained instead of
+  "Likewise"; `@-` rewritten, `@*` (mark identifiers as used) documented,
+  cross-references for the two meanings of `@s` and `@f`; typos fixed.
 
 ## Fixes and portability (2026)
 

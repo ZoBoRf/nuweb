@@ -70,18 +70,20 @@ command is encountered. All
 commands start with an ``at-sign'' (@).
 Files and fragments are defined with the following commands:
 .PP
-@o \fIfile-name flags  scrap\fP  where scrap is smaller than one page.
+@o \fIfile-name flags  scrap\fP. Output a file.
 .br
-@O \fIfile-name flags  scrap\fP  where scrap is bigger than one page.
+@O \fIfile-name flags  scrap\fP. Like @o, but the scrap may break
+across pages (for scraps longer than a page).
 .br
-@d \fIfragment-name scrap\fP. Where scrap is smallar than one page.
+@d \fIfragment-name scrap\fP. Define a fragment.
 .br
 @dn \fIfragment-name scrap\fP. Like @d except with line numbering.
 .br
 @dN \fIfragment-name scrap\fP. Like @dn, but line numbers continue
 from the previous numbered scrap.
 .br
-@D \fIfragment-name scrap\fP. Where scrap is bigger than one page.
+@D \fIfragment-name scrap\fP. Like @d, but the scrap may break
+across pages.
 .br
 @Dn \fIfragment-name scrap\fP. Like @D except with line numbering.
 .br
@@ -89,13 +91,13 @@ from the previous numbered scrap.
 .br
 Line numbering needs \fB\eusepackage{lineno}\fP in the document.
 .PP
-@q \fIfragment-name scrap\fP. Where scrap is smallar than one page.
-The scrap is not expanded in the output, allowing you to construct
+@q \fIfragment-name scrap\fP. Define a quoted fragment.
+Fragment uses in the scrap are not expanded in the output, allowing you to construct
 output files which can, perhaps after further processing, be input to
 .I nuweb.
 .br
-@Q \fIfragment-name scrap\fP. Where scrap is bigger than one page.
-Likewise.
+@Q \fIfragment-name scrap\fP. Like @q, but the scrap may break
+across pages.
 .PP
 Scraps have specific begin and end
 markers;
@@ -107,11 +109,11 @@ with the -l flag, LaTeX listing package.
 .br
 \fB@[\fP...\fB@]\fP for LaTeX paragraph mode formatting, and
 .br
-\fB@(\fP...\fB@)\fP for LaTeX math mode formating.
+\fB@(\fP...\fB@)\fP for LaTeX math mode formatting.
 .br
 Any amount of whitespace
 (including carriage returns) may appear between a name and the
-begining of a scrap.
+beginning of a scrap.
 .PP
 Several code/file scraps may have the same name;
 .I nuweb
@@ -134,7 +136,7 @@ will emit line number indications at scrap boundaries.
 .br
 \fB-i\fR option,
 .I Nuweb
-supresses the indentation of fragments (useful for \fBFortran\fR).
+suppresses the indentation of fragments (useful for \fBFortran\fR).
 .br
 \fB-l\fR option,
 .I Nuweb

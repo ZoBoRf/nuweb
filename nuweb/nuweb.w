@@ -322,16 +322,21 @@ define {\em fragments,} and delimit {\em scraps}. These are the basic
 features of interest to the nuweb tool---all else is simply text to be
 copied to the documentation file.
 
-\subsection{The Major Commands}
+\subsection{The Major Commands} \label{majorcommands}
 
 Files and fragments are defined with the following commands:
 \begin{description}
 \item[{\tt @@o} {\em file-name flags scrap\/}] Output a file. The file
   name is terminated by whitespace.
+\item[{\tt @@O} {\em file-name flags scrap\/}] Like {\tt @@o}, but the
+  scrap may break across pages (for scraps longer than a page, see
+  section~\ref{restrictions}).
 \item[{\tt @@d} {\em fragment-name scrap\/}] Define a fragment. The
   fragment name is terminated by a return or the beginning of a scrap.
-\item[{\tt @@dn} {\em fragment-name scrap\/}] Same as before except that
-  the scrap is output with line numbering.
+\item[{\tt @@D} {\em fragment-name scrap\/}] Like {\tt @@d}, but the
+  scrap may break across pages.
+\item[{\tt @@dn} {\em fragment-name scrap\/}] Like {\tt @@d}, but
+  the scrap is typeset with line numbers.
   For this to work, you must include \verb|\usepackage{lineno}| in the
   document's preamble. The line numbers start at~1 in every such scrap.
 \item[{\tt @@dN} {\em fragment-name scrap\/}] Like {\tt @@dn}, but the
@@ -346,9 +351,11 @@ The line numbering flags work the same way with {\tt @@D}
 Line numbers only appear in the typeset document; the output files
 are not affected.
 \begin{description}
-\item[{\tt @@q} {\em fragment-name scrap\/}] Define a fragment. The
-  fragment name is terminated by a return or the beginning of a scrap.
-  This a quoted fragment.
+\item[{\tt @@q} {\em fragment-name scrap\/}] Define a quoted fragment:
+  like {\tt @@d}, but fragment uses inside it are not expanded when
+  the output file is written (see below).
+\item[{\tt @@Q} {\em fragment-name scrap\/}] Like {\tt @@q}, but the
+  scrap may break across pages.
 \end{description}
 A specific file may be specified several times, with each definition
 being written out, one after the other, in the order they appear.
@@ -432,7 +439,7 @@ Inside a scrap, we may invoke a fragment.
       \item[\tt @@\{text@@\}]
       The text will be expanded as normal and the results passed to
       the called fragment. This behaves like an anonymous fragment which has
-      the same arguments as the calling fragment. Its principle use is
+      the same arguments as the calling fragment. Its principal use is
       to combine text and arguments into one argument.
       \item[\tt @@1, @@2, ..., @@9]
       The argument of the calling fragment will be passed to the called
@@ -458,7 +465,8 @@ numeric value. Outside scraps it expands to the same value. It is
 used so that text outside scraps can refer to particular places
 within scraps.
 \item[\tt @@f] Inside a scrap this is replaced by the name of the
-current output file.
+current output file. (Outside a scrap, {\tt @@f} creates the index of
+file names, see section~\ref{minorcommands}.)
 \item[\tt @@t] Inside a scrap this is replaced by the title of the
 fragment as it is at the point it is used, with all parameters
 replaced by actual arguments.
@@ -467,8 +475,9 @@ suppress the normal indentation for that line. Use this, for
 example, when you have a \verb|#ifdef| inside a nested scrap.
 Writing \verb|@@##ifdef| will cause it to be lined up on the left
 rather than indented with the rest of its code.
-\item[\tt @@s] Inside a scrap supresses indentation for the following
-fragment expansion.
+\item[\tt @@s] Inside a scrap suppresses indentation for the following
+fragment expansion. (Outside a scrap, {\tt @@s} starts a new section,
+see section~\ref{sectioning}.)
 \end{description}
 Note that fragment names may be abbreviated, either during invocation or
 definition. For example, it would be very tedious to have to
@@ -552,7 +561,7 @@ in the web file.
   terminated by a carriage return. Normally the current directory is
   searched for the file to be included, but this can be varied using
   the \verb|-I| flag on the command line. Each such flag adds one
-  directory tothe search path and they are searched in the order
+  directory to the search path and they are searched in the order
   given.
 \item[{\tt @@r}$x$] Changes the escape character `@@' to `$x$'.
   This must appear before any scrap definitions.
@@ -573,7 +582,7 @@ referring to fragments in the text and for
 describing the literate programming process itself.
 \item[\tt @@<\textit{Fragment name}@@>]
 The fragment named is expanded in place in the text.
-The expansion is presented verbatim, it is not interpretted for
+The expansion is presented verbatim, it is not interpreted for
 typesetting, so any special environment must be set up before and
 after this is used.
 \end{description}
@@ -582,7 +591,9 @@ Finally, there are three commands used to create indices to the
 fragment
 names, file definitions, and user-specified identifiers.
 \begin{description}
-\item[\tt @@f] Create an index of file names.
+\item[\tt @@f] Create an index of file names. (Inside a scrap,
+{\tt @@f} is replaced by the name of the current output file, see
+section~\ref{majorcommands}.)
 \item[\tt @@m] Create an index of fragment names.
 \item[\tt @@u] Create an index of user-specified identifiers.
 \end{description}
@@ -608,6 +619,10 @@ characters (not including whitespace or \verb|@@| characters) will do.
 Therefore, it's possible to add index entries for things like
 \verb|<<=| if desired. An identifier may be declared in more than one
 scrap.
+
+To mark identifiers as {\em used\/} in a scrap, although they don't
+appear in its text, list them after \verb|@@*| instead of (or in
+addition to) \verb"@@|", for example \verb"@@| FOO @@* BAR @@}".
 
 In the generated index, each identifier appears with a list of all the
 scraps using and defining it, where the defining scraps are
@@ -638,14 +653,19 @@ Similarly, you can have scraps which define user identifiers and
 export them so that they can be used in other sections.
 
 \begin{description}
-\item[{\tt @@s}] Start a new section.
+\item[{\tt @@s}] Start a new section. (Inside a scrap, {\tt @@s}
+suppresses the indentation of the following fragment expansion
+instead, see section~\ref{majorcommands}.)
 \item[{\tt @@S}] Close the current section and don't start another.
-\item[{\tt @@d+} fragment-name scrap] Define a fragment which is
+\item[{\tt @@d+} {\em fragment-name scrap\/}] Define a fragment which is
 accessible in all sections, a global fragment.
-\item[{\tt @@D+}] Likewise
-\item[{\tt @@q+}] Likewise
-\item[{\tt @@Q+}] Likewise
-\item[{\tt @@m+}] Create an index of all such fragments.
+\item[{\tt @@D+} {\em fragment-name scrap\/}] Like {\tt @@d+}, but the
+scrap may break across pages (as {\tt @@D}).
+\item[{\tt @@q+} {\em fragment-name scrap\/}] Define a global quoted
+fragment (as {\tt @@q}).
+\item[{\tt @@Q+} {\em fragment-name scrap\/}] Like {\tt @@q+}, but the
+scrap may break across pages (as {\tt @@Q}).
+\item[{\tt @@m+}] Create an index of all global fragments.
 \item[{\tt @@u+}] Create an index of globally accessible
 user identifiers.
 \end{description}
@@ -670,10 +690,11 @@ any local fragment.
 defined are exported to the global realm and are not directly
 referenced in any scrap in any section (not even the one where
 they are defined).
-\item[{\tt @@-}] Like \verb"@@|" except that the identifiers
-are imported to the local realm. The cross-references show where
-the global variables are defined and defines the same names as
-locally accesible. Uses of the names within the section will
+\item[{\tt @@-}] Like \verb"@@|" except that the identifiers are
+imported from the global realm into the current section. The scrap
+is listed as a use of the global identifiers (so the cross-references
+show where they are defined globally), and at the same time it
+defines the same names locally: uses of the names within the section
 point to this scrap.
 \end{description}
 
@@ -772,7 +793,7 @@ only reason you want HTML is ti get hyperlinks, use the {\LaTeX}
 \verb|hyperref| package and produce your document as PDF via
 \verb|pdflatex|.)
 
-\section{Restrictions}
+\section{Restrictions} \label{restrictions}
 
 Because nuweb is intended to be a simple tool, I've established a few
 restrictions. Over time, some of these may be eliminated; others seem
@@ -6900,18 +6921,20 @@ command is encountered. All
 commands start with an ``at-sign'' (@@).
 Files and fragments are defined with the following commands:
 .PP
-@@o \fIfile-name flags  scrap\fP  where scrap is smaller than one page.
+@@o \fIfile-name flags  scrap\fP. Output a file.
 .br
-@@O \fIfile-name flags  scrap\fP  where scrap is bigger than one page.
+@@O \fIfile-name flags  scrap\fP. Like @@o, but the scrap may break
+across pages (for scraps longer than a page).
 .br
-@@d \fIfragment-name scrap\fP. Where scrap is smallar than one page.
+@@d \fIfragment-name scrap\fP. Define a fragment.
 .br
 @@dn \fIfragment-name scrap\fP. Like @@d except with line numbering.
 .br
 @@dN \fIfragment-name scrap\fP. Like @@dn, but line numbers continue
 from the previous numbered scrap.
 .br
-@@D \fIfragment-name scrap\fP. Where scrap is bigger than one page.
+@@D \fIfragment-name scrap\fP. Like @@d, but the scrap may break
+across pages.
 .br
 @@Dn \fIfragment-name scrap\fP. Like @@D except with line numbering.
 .br
@@ -6919,13 +6942,13 @@ from the previous numbered scrap.
 .br
 Line numbering needs \fB\eusepackage{lineno}\fP in the document.
 .PP
-@@q \fIfragment-name scrap\fP. Where scrap is smallar than one page.
-The scrap is not expanded in the output, allowing you to construct
+@@q \fIfragment-name scrap\fP. Define a quoted fragment.
+Fragment uses in the scrap are not expanded in the output, allowing you to construct
 output files which can, perhaps after further processing, be input to
 .I nuweb.
 .br
-@@Q \fIfragment-name scrap\fP. Where scrap is bigger than one page.
-Likewise.
+@@Q \fIfragment-name scrap\fP. Like @@q, but the scrap may break
+across pages.
 .PP
 Scraps have specific begin and end
 markers;
@@ -6937,11 +6960,11 @@ with the -l flag, LaTeX listing package.
 .br
 \fB@@[\fP...\fB@@]\fP for LaTeX paragraph mode formatting, and
 .br
-\fB@@(\fP...\fB@@)\fP for LaTeX math mode formating.
+\fB@@(\fP...\fB@@)\fP for LaTeX math mode formatting.
 .br
 Any amount of whitespace
 (including carriage returns) may appear between a name and the
-begining of a scrap.
+beginning of a scrap.
 .PP
 Several code/file scraps may have the same name;
 .I nuweb
@@ -6964,7 +6987,7 @@ will emit line number indications at scrap boundaries.
 .br
 \fB-i\fR option,
 .I Nuweb
-supresses the indentation of fragments (useful for \fBFortran\fR).
+suppresses the indentation of fragments (useful for \fBFortran\fR).
 .br
 \fB-l\fR option,
 .I Nuweb
