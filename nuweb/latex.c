@@ -742,11 +742,20 @@ static void copy_scrap(file, prefix, name)
                              fputs(delimit_scrap[scrap_type][1],file);
                              fprintf(file, "\\hbox{\\sffamily\\bfseries ");
                              c = source_get();
-                             do {
+                             while (c != nw_char && c != EOF) {
                                  fputc(c, file);
                                  c = source_get();
-                             } while (c != nw_char);
-                             c = source_get();
+                             }
+                             /* The keyword must be closed by @_. Any other at-sequence (e.g. the
+                                @} ending the scrap) would be swallowed here and the scrap would
+                                run on, so stop with an error instead. */
+                             if (c == nw_char)
+                                c = source_get();
+                             if (c != '_') {
+                                fprintf(stderr, "%s: missing %c_ after bold keyword (%s, %d)\n",
+                                        command_name, nw_char, source_name, source_line);
+                                exit(-1);
+                             }
                              fprintf(file, "}");
                              fputs(delimit_scrap[scrap_type][0], file);
                            }

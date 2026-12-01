@@ -91,6 +91,9 @@ Further fixes:
   slab (`SLAB_SIZE - k` instead of `SLAB_SIZE + k`), reported in issue #1.
 - `@d+` lost its `+` since the line numbering parser was added, so global
   fragments were defined as local ones ("never defined" / "never referenced").
+- An unpaired `@_` in a scrap swallowed the `@}` ending the scrap and
+  crashed nuweb (double free; also in upstream 1.60). Now it stops with
+  "missing @_ after bold keyword".
 - Portable `strdup` instead of MSVC's `_strdup` (mapped for MSVC only).
 - Makefile: tangles with `$(NUWEB)` (default `./nuweb`; on Windows
   `make NUWEB=./nuweb.exe`) instead of a hard-coded `./nuweb.exe`.
@@ -104,4 +107,5 @@ Further fixes:
   instead of failing when LaTeX is not installed.
 - New test `t0038a`: line numbering (`@dn`, `@dN`, `@Dn`, `@d+n`, `@d+N`,
   mixed flags) and that it does not change the output files.
-- Result: 36 tests, 0 failed (with LaTeX).
+- New test `t0039a`: bold keywords and the unpaired `@_` error.
+- Result: 37 tests, 0 failed (with LaTeX).
