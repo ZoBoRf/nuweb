@@ -646,7 +646,11 @@ section~\ref{majorcommands}.)
 \item[\tt @@u] Create an index of user-specified identifiers.
 \end{description}
 I usually put these in their own section
-in the \LaTeX\ document; for example, see Chapter~\ref{indices}.
+in the \LaTeX\ document%
+\ifshowcode
+; for example, see Chapter~\ref{indices}%
+\fi
+.
 
 Identifiers must be explicitly specified for inclusion in the
 \verb|@@u| index. By convention, each identifier is marked at the
