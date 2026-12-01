@@ -1,8 +1,91 @@
-
 # Changes made by Roman Bartke
+
+Changes on the `frob` branch compared to nuweb 1.60 (Simon Wright).
+The version string is now **1.60.2**.
 
 ## Different marker for the first and all subsequent scraps of a macro.
 
 Macro definitions with multiple scraps are followed by "\,\rangle\equiv" on the first one and by "\,\rangle\,\mathrel+\equiv" on all subsequent ones.
 
 ![Additional Markers](images/additional-marker.png)
+
+The same applies to output files: `$\,\equiv$` on the first scrap,
+`$\,\mathrel+\equiv$` on all subsequent ones.
+
+Note: the decision uses the scrap labels from the `.aux` file. On a first
+run (before LaTeX has run) every scrap gets `$\,\equiv$`; run nuweb again
+after LaTeX, as usual.
+
+## Line numbering of fragments (`@dn`, `@dN`)
+
+Fragment definitions can be typeset with line numbers, using the LaTeX
+[`lineno`](https://ctan.org/pkg/lineno) package:
+
+| Command | Meaning |
+|---|---|
+| `@dn name` / `@Dn name` | Like `@d` / `@D`, with line numbers starting at 1. |
+| `@dN name` / `@DN name` | Like `@d` / `@D`, line numbers continue from the previous numbered scrap. |
+| `@d+n name`, `@d+N name` | The same for global fragments (`@d+`). |
+
+The document must load the package: `\usepackage{lineno}`.
+Each numbered scrap is wrapped in an `internallinenumbers` environment;
+`@dn` resets the counter with `\resetlinenumber[1]`, `@dN` does not.
+Only the typeset document is affected, not the output files.
+Documented in the user guide (section "The Major Commands") and the man page.
+
+`nuweb.w` itself uses this to show the code of the feature.
+
+## Spacing after scraps: `\NWendSep`
+
+The vertical space at the end of each scrap (formerly a fixed
+`\vspace{4ex}`) is now the command `\NWendSep`, defined with
+`\providecommand{\NWendSep}{\vspace{4ex}}` at the beginning of the `.tex`
+file. To change it, redefine it in the preamble (like the other `\NW...`
+macros), e.g.
+
+```latex
+\renewcommand{\NWendSep}{\vspace{2ex}}
+```
+
+## Smaller changes
+
+- Usage message is printed by a function `show_usage()` and includes the
+  version: `Nuweb Version 1.60.2. A Simple Literate Programming Tool.`
+- Clearer warning if setting the locale fails:
+  `setlocale(LC_CTYPE,"...") failed`.
+- Man page (`nuweb.1`, generated from `nuweb.w`) documents `@dn`/`@Dn`;
+  `manpage/` contains rendered versions (PDF, ANSI text) made on Windows.
+- Visual Studio 2019 solution in `nuweb/vs/`.
+- Vim syntax files in `nuweb/vim/`.
+
+## Fixes and portability (2026)
+
+Patches by Horst H. von Brand (GitHub issues
+[#1](https://github.com/ZoBoRf/nuweb/issues/1) and
+[#2](https://github.com/ZoBoRf/nuweb/issues/2)):
+
+- Builds with GCC ≥ 10 (`-fno-common` default): global variables are now
+  declared `extern` in `global.h` and defined once.
+- Unused variables and a no-op `fprintf` removed.
+- `nuweb/nuweb` (the binary) added to `.gitignore`.
+- Man page: missing line breaks between options, roff markup fixes,
+  `-l` (listings package) documented.
+
+Further fixes:
+
+- Out-of-bounds read in `prev_char()` when looking back into the previous
+  slab (`SLAB_SIZE - k` instead of `SLAB_SIZE + k`), reported in issue #1.
+- `@d+` lost its `+` since the line numbering parser was added, so global
+  fragments were defined as local ones ("never defined" / "never referenced").
+- Portable `strdup` instead of MSVC's `_strdup` (mapped for MSVC only).
+- Makefile: tangles with `$(NUWEB)` (default `./nuweb`; on Windows
+  `make NUWEB=./nuweb.exe`) instead of a hard-coded `./nuweb.exe`.
+
+## Tests
+
+- Test expectations updated to the output changes above
+  ([#3](https://github.com/ZoBoRf/nuweb/issues/3)).
+- `make check` runs with any POSIX `sh` (was bash-only) and exits non-zero
+  on failures. Tests that need `latex`/`pdflatex` report "no result"
+  instead of failing when LaTeX is not installed.
+- Result: 35 tests, 0 failed (with LaTeX).

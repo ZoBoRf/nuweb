@@ -330,10 +330,22 @@ Files and fragments are defined with the following commands:
   name is terminated by whitespace.
 \item[{\tt @@d} {\em fragment-name scrap\/}] Define a fragment. The
   fragment name is terminated by a return or the beginning of a scrap.
-\item[{\tt @@dn} {\em fragment-name scrap\/}] Same as before except that 
-  the scrap is output with line numbering. 
-  For this to work, you must include \verb|\usepackage{lineno}| in the 
-  document's preamble.
+\item[{\tt @@dn} {\em fragment-name scrap\/}] Same as before except that
+  the scrap is output with line numbering.
+  For this to work, you must include \verb|\usepackage{lineno}| in the
+  document's preamble. The line numbers start at~1 in every such scrap.
+\item[{\tt @@dN} {\em fragment-name scrap\/}] Like {\tt @@dn}, but the
+  line numbers continue from the previous scrap with line numbering
+  instead of starting again at~1.
+  This way a piece of code split into several scraps can be numbered
+  continuously.
+\end{description}
+The line numbering flags work the same way with {\tt @@D}
+({\tt @@Dn}, {\tt @@DN}) and with global fragments ({\tt @@d+n},
+{\tt @@d+N}, see section~\ref{sectioning}).
+Line numbers only appear in the typeset document; the output files
+are not affected.
+\begin{description}
 \item[{\tt @@q} {\em fragment-name scrap\/}] Define a fragment. The
   fragment name is terminated by a return or the beginning of a scrap.
   This a quoted fragment.
@@ -603,7 +615,7 @@ distinguished by underlining. Note that the identifier doesn't
 actually have to appear in the defining scrap; it just has to be in
 the list of definitions at the end of a scrap.
 
-\section{Sectioning commands}
+\section{Sectioning commands} \label{sectioning}
 For larger documents the indexes and usage lists get rather
 unwieldy and problems arise in naming things so that different
 things in different parts of the document don't get confused. We
@@ -2165,6 +2177,11 @@ to write default definitions for those macros so that source files
 need not define anything new. If a user wants to change any of
 the macros (to use hyperref or to write in some language other than
 english) he or she can redefine the commands.
+Since these definitions are written at the very beginning of the
+\verb|.tex| file, use \verb|\renewcommand| in the document's preamble.
+For example, the vertical space after each scrap is \verb|\NWendSep|
+(default \verb|\vspace{4ex}|); \verb|\renewcommand{\NWendSep}{\vspace{2ex}}|
+makes it smaller.
 
 @d Write LaTeX limbo definitions
 @{if (hyperref_flag) {
@@ -6889,9 +6906,16 @@ Files and fragments are defined with the following commands:
 .br
 @@dn \fIfragment-name scrap\fP. Like @@d except with line numbering.
 .br
+@@dN \fIfragment-name scrap\fP. Like @@dn, but line numbers continue
+from the previous numbered scrap.
+.br
 @@D \fIfragment-name scrap\fP. Where scrap is bigger than one page.
 .br
 @@Dn \fIfragment-name scrap\fP. Like @@D except with line numbering.
+.br
+@@DN \fIfragment-name scrap\fP. Like @@Dn, but line numbers continue.
+.br
+Line numbering needs \fB\eusepackage{lineno}\fP in the document.
 .PP
 @@q \fIfragment-name scrap\fP. Where scrap is smallar than one page.
 The scrap is not expanded in the output, allowing you to construct

@@ -78,9 +78,16 @@ Files and fragments are defined with the following commands:
 .br
 @dn \fIfragment-name scrap\fP. Like @d except with line numbering.
 .br
+@dN \fIfragment-name scrap\fP. Like @dn, but line numbers continue
+from the previous numbered scrap.
+.br
 @D \fIfragment-name scrap\fP. Where scrap is bigger than one page.
 .br
 @Dn \fIfragment-name scrap\fP. Like @D except with line numbering.
+.br
+@DN \fIfragment-name scrap\fP. Like @Dn, but line numbers continue.
+.br
+Line numbering needs \fB\eusepackage{lineno}\fP in the document.
 .PP
 @q \fIfragment-name scrap\fP. Where scrap is smallar than one page.
 The scrap is not expanded in the output, allowing you to construct
