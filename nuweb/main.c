@@ -6,7 +6,7 @@ void show_usage(char *command_name)
 {
   fprintf(stderr, "\nNuweb Version 1.60.2. "
                     "A Simple Literate Programming Tool.");
-  fprintf(stderr, "\nUsage is: %s [-cdnorstvx] "
+  fprintf(stderr, "\nUsage is: %s [-cdlnorstvx] "
                   "[-I path] [-V version] "
                   "[-h options] [-p path] file...\n",
           command_name);

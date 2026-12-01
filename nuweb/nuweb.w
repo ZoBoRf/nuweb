@@ -1019,7 +1019,7 @@ void show_usage(char *command_name)
 {
   fprintf(stderr, "\nNuweb Version 1.60.2. "
                     "A Simple Literate Programming Tool.");
-  fprintf(stderr, "\nUsage is: %s [-cdnorstvx] "
+  fprintf(stderr, "\nUsage is: %s [-cdlnorstvx] "
                   "[-I path] [-V version] "
                   "[-h options] [-p path] file...\n",
           command_name);
@@ -6849,13 +6849,12 @@ back to the first empty chunk.
 
 Here is the UNIX man page for nuweb:
 
-@O nuweb.1 @{.TH NUWEB 1 "local 2021-02-06"
+@O nuweb.1 @{.TH NUWEB 1 "2026-12-01" "nuweb 1.60.2"
 .SH NAME
-Nuweb, a literate programming tool
+nuweb \- a literate programming tool
 .SH SYNOPSIS
-.B nuweb
-.br
-\fBnuweb\fP [options] [file] ...
+\fBnuweb\fP [\fB-cdlnorstvx\fP] [\fB-I\fP \fIpath\fP] [\fB-V\fP \fIstring\fP]
+[\fB-h\fP \fIoptions\fP] [\fB-p\fP \fIpath\fP] \fIfile\fP ...
 .SH DESCRIPTION
 .I Nuweb
 is a literate programming tool like Knuth's
@@ -6873,6 +6872,13 @@ and also
 produces,
 .I LaTeX
 source for typeset documentation.
+.PP
+If a file name has no extension, \fB.w\fP is appended. The documentation
+file is written to the current directory. For files ending in \fB.hw\fP,
+LaTeX suitable for LaTeX2HTML is produced.
+.PP
+Page numbers in cross-references are only known after LaTeX has run,
+so run \fInuweb\fP again after LaTeX; it warns when this is needed.
 .SH COMMAND LINE OPTIONS
 .br
 \fB-t\fP Suppresses generation of the \fB.tex\fP file.
@@ -6891,6 +6897,10 @@ source for typeset documentation.
 .br
 \fB-s\fP Doesn't print list of scraps making up file at end of
   each scrap.
+.br
+\fB-l\fP Typeset scraps with the LaTeX \fBlistings\fP package.
+The document must load it (\fB\eusepackage{listings}\fP) and can
+configure it with \fB\elstset\fP.
 .br
 \fB-p path\fP Prepend path to the filenames for all the output files.
 .br
@@ -6977,22 +6987,20 @@ themselves expanded, and so on.
 \fINuweb\fP's output is readable; it preserves the indentation of expanded
 scraps with respect to the scraps in which they appear.
 .PP
+Fragment names may be abbreviated, in definitions and in uses: type
+enough characters to identify the name uniquely, followed by three
+periods (\fB...\fP).
 .SH PER FILE OPTIONS
 When defining an output file, the programmer has the option of using flags
-to control the output.
+after the file name to control the output, e.g. \fB@@o test.c -i -cc\fP.
 .PP
 \fB-d\fR option,
 .I Nuweb
-will emit line number indications at scrap boundaries.
+will emit \fB#line\fP directives at scrap boundaries.
 .br
 \fB-i\fR option,
 .I Nuweb
 suppresses the indentation of fragments (useful for \fBFortran\fR).
-.br
-\fB-l\fR option,
-.I Nuweb
-uses the LaTeX \fBlistings\fP package to typeset fragments.
-The package needs to be set up in the source.
 .br
 \fB-t\fP option makes \fInuweb\fP
 copy tabs untouched from input to output.
@@ -7000,7 +7008,56 @@ copy tabs untouched from input to output.
 \fB-c\fP\fIx\fP Include comments in the output file.
 \fIx\fR may be \fBc\fP for C-style comments, \fB+\fP for C++ and
 \fBp\fP for Perl and similar.
+.SH FRAGMENT USES AND PARAMETERS
+Inside a scrap:
+.TP
+\fB@@<\fP\fIfragment-name\fP\fB@@>\fP
+Expands the fragment, indented like the use. Recursive uses are an error.
+.TP
+\fB@@<+\fP \fIfragment-name\fP\fB@@>\fP
+Expands the global fragment of that name (see SECTIONS).
 .PP
+A fragment name may contain parameters, written as
+\fB@@'\fP\fIdefault\fP\fB@@'\fP. In the scrap, \fB@@1\fP ... \fB@@9\fP
+stand for the arguments. In a use, an argument may be given as:
+.TP
+\fB@@'\fP\fIstring\fP\fB@@'\fP
+a literal string,
+.TP
+\fB@@<\fP\fIname\fP\fB@@>\fP
+the expansion of a fragment,
+.TP
+\fB@@{\fP\fItext\fP\fB@@}\fP
+text expanded like an anonymous fragment,
+.TP
+\fB@@1\fP ... \fB@@9\fP
+an argument of the calling fragment.
+.PP
+If a use is abbreviated and an argument is missing, the \fIdefault\fP
+from the definition is used.
+The old form \fB@@<\fP\fIname\fP\fB@@(\fP\fIa1\fP\fB@@,\fP\fIa2\fP\fB@@)@@>\fP
+is still accepted.
+.SH OTHER COMMANDS INSIDE SCRAPS
+.TP
+\fB@@f\fP
+The name of the current output file.
+.TP
+\fB@@t\fP
+The title of the fragment, with arguments substituted.
+.TP
+\fB@@x\fP\fIlabel\fP\fB@@x\fP
+Marks a place in the scrap. It expands to the scrap number followed by
+a counter; \fB@@x\fP\fIlabel\fP\fB@@x\fP in the text expands to the same
+value, to refer to that place.
+.TP
+\fB@@#\fP
+At the beginning of a line: don't indent this line.
+.TP
+\fB@@s\fP
+Don't indent the following fragment expansion.
+.TP
+\fB@@%\fP
+Comments out the rest of the line.
 .SH MINOR COMMANDS
 .br
 @@@@    Causes a single ``at-sign'' to be copied into the output.
@@ -7008,9 +7065,12 @@ copy tabs untouched from input to output.
 @@_    Causes the text between it and the next \fB@@_\fP to be made bold
         (for keywords, etc.) in the formatted document
 .br
-@@%     Comments out a line so that it doesn't appear in the output.
-.br
 @@i     \fBfilename\fR causes the file named to be included.
+.br
+@@r\fIx\fP    Changes the escape character from @@ to \fIx\fP.
+Must appear before any scrap.
+.br
+@@v     Replaced by the string given with \fB-V\fP.
 .br
 @@f     Creates an index of output files.
 .br
@@ -7018,14 +7078,73 @@ copy tabs untouched from input to output.
 .br
 @@u     Creates an index of user-specified identifiers.
 .PP
-To mark an identifier for inclusion in the index, it must be mentioned
-at the end of the scrap it was defined in. The line starts
-with @@| and ends with the \fBend of scrap\fP mark \fB@@}\fP.
+In the text (outside scraps), \fB@@{\fP...\fB@@}\fP typesets material
+like a scrap, and \fB@@<\fP\fIfragment-name\fP\fB@@>\fP inserts the
+expanded fragment verbatim.
 .PP
+Note that \fB@@f\fP and \fB@@s\fP mean different things inside and
+outside scraps.
+.SH IDENTIFIERS
+Identifiers for the index are listed at the end of a scrap, before the
+\fBend of scrap\fP mark \fB@@}\fP, e.g. \fB@@| FOO BAR @@* BAZ @@}\fP.
+.TP
+\fB@@|\fP \fIidentifiers\fP
+Defined in this scrap. Their uses in other scraps are found
+automatically.
+.TP
+\fB@@*\fP \fIidentifiers\fP
+Used in this scrap, even if they don't appear in its text.
+.SH SECTIONS
+Outside scraps, \fB@@s\fP starts a local section and \fB@@S\fP ends it,
+returning to the base section. Fragment names and identifiers of
+different sections are kept apart.
+.TP
+\fB@@d+\fP, \fB@@D+\fP, \fB@@q+\fP, \fB@@Q+\fP \fIfragment-name scrap\fP
+Define a global fragment, accessible in all sections; otherwise like
+\fB@@d\fP, \fB@@D\fP, \fB@@q\fP, \fB@@Q\fP (also \fB@@d+n\fP, \fB@@d+N\fP).
+.TP
+\fB@@<+\fP \fIfragment-name\fP\fB@@>\fP
+Use the global fragment.
+.TP
+\fB@@+\fP \fIidentifiers\fP
+Like \fB@@|\fP, but the identifiers are defined in the global realm.
+.TP
+\fB@@-\fP \fIidentifiers\fP
+Import global identifiers: the scrap uses the global definitions and
+defines the names for the current section.
+.TP
+\fB@@m+\fP
+Creates an index of global fragments.
+.TP
+\fB@@u+\fP
+Creates an index of global identifiers.
 .SH ERROR MESSAGES
-.PP
+Messages are written to standard error, prefixed with the program name;
+most give the file name and line. The most common ones:
+.TP
+\fByou'll need to rerun nuweb after running LaTeX\fP
+Page references have changed; run LaTeX and \fInuweb\fP again.
+.TP
+\fBnever defined <\fP\fIname\fP\fB>\fP
+A fragment is used but not defined (check sections and \fB+\fP).
+.TP
+\fB<\fP\fIname\fP\fB> never referenced.\fP
+A fragment is defined but never used.
+.TP
+\fBrecursive macro discovered involving <\fP\fIname\fP\fB>\fP
+A fragment uses itself, directly or indirectly.
+.TP
+\fBcan't open include file\fP \fIfile\fP
+See \fB-I\fP.
+.TP
+\fBunexpected per-file flag\fP
+Only \fB-d\fP, \fB-i\fP, \fB-t\fP and \fB-c\fP\fIx\fP may follow an
+output file name.
 .SH BUGS
-.PP
+Report bugs at \fBhttps://github.com/ZoBoRf/nuweb/issues\fP.
+.SH SEE ALSO
+\fBlatex\fP(1). The nuweb user guide, \fBnuweb.pdf\fP, generated from
+\fBnuweb.w\fP.
 .SH AUTHOR
 Preston Briggs.
 Internet address \fBpreston@@cs.rice.edu\fP.

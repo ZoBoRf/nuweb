@@ -62,6 +62,14 @@ macros), e.g.
   pages) and the global `@D+`/`@q+`/`@Q+` explained instead of
   "Likewise"; `@-` rewritten, `@*` (mark identifiers as used) documented,
   cross-references for the two meanings of `@s` and `@f`; typos fixed.
+- Man page completed: fragment uses and parameters, other commands
+  inside scraps, `@r`, `@v`, identifiers (`@|`, `@*`), sections
+  (`@s`, `@S`, global fragments, `@+`, `@-`, `@m+`, `@u+`), common error
+  messages, BUGS and SEE ALSO; proper NAME line for `whatis`; `-l` moved
+  from the per-file to the command-line options (also in the usage
+  message).
+- `manpage/go.sh`: renders `nuweb.1` to PDF and text with groff on Linux
+  (replaces `go.cmd`/`go-ansi.cmd`; needs the Debian package `groff`).
 
 ## Fixes and portability (2026)
 
