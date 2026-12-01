@@ -478,6 +478,12 @@ rather than indented with the rest of its code.
 \item[\tt @@s] Inside a scrap suppresses indentation for the following
 fragment expansion. (Outside a scrap, {\tt @@s} starts a new section,
 see section~\ref{sectioning}.)
+\item[\tt @@\_] Inside a scrap, causes the text between it and the
+next {\tt @@\_} to be typeset in bold (for keywords, etc.). The
+{\tt @@\_} markers are dropped in the output file. Outside scraps
+{\tt @@\_} is ignored (with a warning).
+\item[\tt @@c] Inside a scrap, inserts the preceding block comment
+into the output file, see section~\ref{blockcomments}.
 \end{description}
 Note that fragment names may be abbreviated, either during invocation or
 definition. For example, it would be very tedious to have to
@@ -553,8 +559,6 @@ We have some very low-level utility commands that may appear anywhere
 in the web file.
 \begin{description}
 \item[\tt @@@@] Causes a single ``at sign'' to be copied into the output.
-\item[\tt @@\_] Causes the text between it and the next {\tt @@\_}
-      to be made bold (for keywords, etc.)
 \item[\tt @@i {\em file-name\/}] Includes a file. Includes may be
   nested, though there is currently a limit of 10~levels. The file name
   should be complete (no extension will be appended) and should be
@@ -570,6 +574,48 @@ the \texttt{-V} flag, or a default string if the flag isn't
 given. This is intended to mark versions of the generated
 files.
 \end{description}
+
+\subsubsection{Block Comments} \label{blockcomments}
+
+A block comment is a piece of documentation that is also copied, as a
+comment, into an output file.
+\begin{description}
+\item[{\tt @@c} in the text] Starts a block comment. It comprises the
+  following text up to the next {\tt @@c} or up to the next definition
+  ({\tt @@o}, {\tt @@d}, {\tt @@q} and their variants). The text is
+  typeset as usual. If the block comment is ended by a definition, the
+  comment and the scrap are typeset together in one box, so they stay on
+  the same page (not with {\tt @@O}, {\tt @@D} and {\tt @@Q}, whose
+  scraps may break across pages).
+\item[{\tt @@c} in a scrap] Inserts the last block comment before the
+  scrap into the output file, as a comment in the style selected by the
+  file's {\tt -c}{\it x} flag (see section~\ref{majorcommands}),
+  broken into lines of about 60~characters. Without a {\tt -c} flag the
+  text is inserted as it is. In the document, the place is marked
+  ``(Comment)''.
+\end{description}
+In a block comment, runs of blanks become one blank and single line
+breaks become blanks; an empty line starts a new comment line. A block
+comment may hold up to 6400~characters; the rest is dropped.
+For example,
+\begin{quote}
+\begin{verbatim}
+@@c
+Count the lines of the input.
+@@o count.c -cc
+@@{@@c
+int lines = 0;
+@@}
+\end{verbatim}
+\end{quote}
+writes
+\begin{quote}
+\begin{verbatim}
+/* Count the lines of the input.  */
+int lines = 0;
+\end{verbatim}
+\end{quote}
+to \verb|count.c|.
 
 In the text of the document, that is outside scraps, you may include
 scrap-like material.
@@ -7067,12 +7113,27 @@ Don't indent the following fragment expansion.
 .TP
 \fB@@%\fP
 Comments out the rest of the line.
+.TP
+\fB@@_\fP\fIkeyword\fP\fB@@_\fP
+Typesets the keyword in bold; the markers are dropped in the output file.
+.TP
+\fB@@c\fP
+Inserts the preceding block comment (see BLOCK COMMENTS).
+.SH BLOCK COMMENTS
+.TP
+\fB@@c\fP in the text
+Starts a block comment: the following text up to the next \fB@@c\fP or
+the next definition. It is typeset as usual; if a definition ends it,
+comment and scrap are kept together on one page.
+.TP
+\fB@@c\fP in a scrap
+Inserts the last block comment before the scrap into the output file,
+as a comment in the style of the file's \fB-c\fP\fIx\fP flag (as
+plain text without it), broken into lines of about 60 characters.
+The document shows ``(Comment)'' there.
 .SH MINOR COMMANDS
 .br
 @@@@    Causes a single ``at-sign'' to be copied into the output.
-.br
-@@_    Causes the text between it and the next \fB@@_\fP to be made bold
-        (for keywords, etc.) in the formatted document
 .br
 @@i     \fBfilename\fR causes the file named to be included.
 .br

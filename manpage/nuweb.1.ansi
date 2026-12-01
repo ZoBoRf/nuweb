@@ -147,10 +147,26 @@
 
        [1m@%     [22mComments out the rest of the line.
 
+       [1m@_[4m[22mkeyword[24m[1m@_[0m
+              Typesets the keyword in bold; the markers  are  dropped  in  the
+              output file.
+
+       [1m@c     [22mInserts the preceding block comment (see BLOCK COMMENTS).
+
+[1mBLOCK COMMENTS[0m
+       [1m@c [22min the text
+              Starts  a block comment: the following text up to the next [1m@c [22mor
+              the next definition. It is typeset as  usual;  if  a  definition
+              ends it, comment and scrap are kept together on one page.
+
+       [1m@c [22min a scrap
+              Inserts  the last block comment before the scrap into the output
+              file, as a comment in the style of the file's [1m-c[4m[22mx[24m flag (as plain
+              text without it), broken into lines of about 60 characters.  The
+              document shows ``(Comment)'' there.
+
 [1mMINOR COMMANDS[0m
        @@    Causes a single ``at-sign'' to be copied into the output.
-       @_    Causes the text between it and the next [1m@_ [22mto be made bold
-               (for keywords, etc.) in the formatted document
        @i     [1mfilename [22mcauses the file named to be included.
        @r[4mx[24m    Changes the escape character from @ to [4mx[24m.   Must  appear  before
        any scrap.

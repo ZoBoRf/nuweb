@@ -207,12 +207,27 @@ Don't indent the following fragment expansion.
 .TP
 \fB@%\fP
 Comments out the rest of the line.
+.TP
+\fB@_\fP\fIkeyword\fP\fB@_\fP
+Typesets the keyword in bold; the markers are dropped in the output file.
+.TP
+\fB@c\fP
+Inserts the preceding block comment (see BLOCK COMMENTS).
+.SH BLOCK COMMENTS
+.TP
+\fB@c\fP in the text
+Starts a block comment: the following text up to the next \fB@c\fP or
+the next definition. It is typeset as usual; if a definition ends it,
+comment and scrap are kept together on one page.
+.TP
+\fB@c\fP in a scrap
+Inserts the last block comment before the scrap into the output file,
+as a comment in the style of the file's \fB-c\fP\fIx\fP flag (as
+plain text without it), broken into lines of about 60 characters.
+The document shows ``(Comment)'' there.
 .SH MINOR COMMANDS
 .br
 @@    Causes a single ``at-sign'' to be copied into the output.
-.br
-@_    Causes the text between it and the next \fB@_\fP to be made bold
-        (for keywords, etc.) in the formatted document
 .br
 @i     \fBfilename\fR causes the file named to be included.
 .br

@@ -68,6 +68,8 @@ macros), e.g.
   messages, BUGS and SEE ALSO; proper NAME line for `whatis`; `-l` moved
   from the per-file to the command-line options (also in the usage
   message).
+- Block comments (`@c`) documented (user guide and man page); `@_` is
+  documented as a scrap-only command (it is ignored in the text).
 - `manpage/go.sh`: renders `nuweb.1` to PDF and text with groff on Linux
   (needs `groff`; on Windows use WSL or MSYS2). It replaces the old
   Windows route (`go.cmd`, tr2latex, `troffman.sty`), which was removed.
