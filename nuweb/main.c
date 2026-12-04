@@ -4,10 +4,10 @@
 
 void show_usage(char *command_name)
 {
-  fprintf(stderr, "\nNuweb Version 1.64-frob.2. "
+  fprintf(stderr, "\nNuweb Version 1.64-frob.3. "
                     "A Simple Literate Programming Tool.");
   fprintf(stderr, "\nUsage is: %s [-cdlnorstvx] "
-                  "[-I path] [-V version] "
+                  "[-I path] [-V version] [-C chars] "
                   "[-h options] [-p path] file...\n",
           command_name);
 }
@@ -29,6 +29,8 @@ int main(argc, argv)
           switch (c) {
             case 'c': compare_flag = FALSE;
                       break;
+            case 'C': idchars_flag = TRUE;
+                      goto HasValue;
             case 'd': dangling_flag = TRUE;
                       break;
             case 'h': hyperopt_flag = TRUE;
@@ -108,6 +110,15 @@ HasValue:;
             p = &((*p)->next);
          *p = le;
          includepath_flag = FALSE;
+      }
+      
+      /* Perhaps get the extra identifier characters */
+      if (idchars_flag)
+      {
+        if (*s == '\0')
+          s = argv[arg++];
+        extra_id_chars = s;
+        idchars_flag = FALSE;
       }
       
     }

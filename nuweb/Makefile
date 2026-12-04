@@ -3,7 +3,7 @@ CC = gcc
 CFLAGS = -g
 
 TARGET = nuweb
-VERSION = 1.64-frob.2
+VERSION = 1.64-frob.3
 
 # nuweb binary used to tangle nuweb.w (e.g. make NUWEB=./nuweb.exe on Windows)
 NUWEB = ./$(TARGET)

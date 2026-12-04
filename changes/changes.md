@@ -2,7 +2,7 @@
 
 Changes on the `frob` branch compared to nuweb 1.64 (Simon Wright).
 The branch started from 1.60; the upstream changes of 1.61 to 1.64 are
-included. The version string is now **1.64-frob.2**.
+included. The version string is now **1.64-frob.3**.
 
 ## Different marker for the first and all subsequent scraps of a macro.
 
@@ -75,10 +75,31 @@ match the original file line by line. `#line` directives (`-#`) after a
 joined line are off by one. Test: `test/00/t0040a.sh`.
 New in 1.64-frob.2.
 
+## Extra identifier characters: `-C chars`
+
+Nuweb finds the identifiers declared with `@|` wherever their spelling
+occurs in a scrap and rejects a match that looks like part of a longer
+token. Only letters, digits and `_` counted as identifier characters,
+and `-` as an operator character. In a language like MDL or Lisp, where
+`-`, `?` or `!` belong to names, a declared `PRINT` was therefore
+"used" in every `PRINT-VOCAB`, `TYPE` in `TYPE?`, and so on: bogus
+entries in the "Uses" lists and the identifier index.
+
+The new command-line option `-C chars` makes the given characters
+identifier characters (and no longer operator characters):
+
+```
+nuweb -C-?! prog.w
+```
+
+The value may also be the next argument (`-C -?!`). The default is
+unchanged. Made for *ZILCH: The Program* (MDL). Test:
+`test/00/t0041a.sh`. New in 1.64-frob.3.
+
 ## Smaller changes
 
 - Usage message is printed by a function `show_usage()` and includes the
-  version: `Nuweb Version 1.64-frob.2. A Simple Literate Programming Tool.`
+  version: `Nuweb Version 1.64-frob.3. A Simple Literate Programming Tool.`
 - Clearer warning if setting the locale fails:
   `setlocale(LC_CTYPE,"...") failed`.
 - Man page (`nuweb.1`, generated from `nuweb.w`) documents `@dn`/`@Dn`;

@@ -91,6 +91,10 @@ extern char * hyperoptions; /* The options to pass to the
 extern int includepath_flag; /* Do we have an include path? */
 extern struct incl{char * name; struct incl * next;} * include_list;
                        /* The list of include paths */
+extern int idchars_flag; /* Do we have extra identifier characters? */
+extern char * extra_id_chars; /* Characters that count as part of an
+                                 identifier, besides letters, digits
+                                 and the underscore */
 extern int nw_char;
 extern char *command_name;
 extern unsigned char current_sector;

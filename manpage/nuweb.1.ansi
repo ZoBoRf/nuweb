@@ -44,20 +44,24 @@
        package options being in the text.
        [1m-I  path [22mProvide a directory to search for included files. This may ap-
        pear several times.
+       [1m-C chars [22mTreat the characters in [4mchars[24m as part of identifiers  (besides
+       letters,  digits and the underscore) when nuweb looks for uses of iden-
+       tifiers in scraps. For example [1m-C-? [22mkeeps a declared [1mPRINT [22mfrom  match-
+       ing inside [1mPRINT-VOCAB [22mor [1mPRINT?[22m.
 
 
 [1mFORMAT OF NUWEB FILES[0m
-       A [4mnuweb[24m file contains mostly ordinary [4mLaTeX.[24m   The  file  is  read  and
+       A  [4mnuweb[24m  file  contains  mostly  ordinary [4mLaTeX.[24m  The file is read and
        copied to output (.tex file) unless a [4mnuweb[24m command is encountered. All
-       [4mnuweb[24m  commands start with an ``at-sign'' (@).  Files and fragments are
+       [4mnuweb[24m commands start with an ``at-sign'' (@).  Files and fragments  are
        defined with the following commands:
 
        @o [4mfile-name[24m [4mflags[24m  [4mscrap[24m. Output a file.
-       @O [4mfile-name[24m [4mflags[24m  [4mscrap[24m. Like @o, but  the  scrap  may  break  across
+       @O  [4mfile-name[24m  [4mflags[24m   [4mscrap[24m.  Like  @o, but the scrap may break across
        pages (for scraps longer than a page).
        @d [4mfragment-name[24m [4mscrap[24m. Define a fragment.
        @dn [4mfragment-name[24m [4mscrap[24m. Like @d except with line numbering.
-       @dN  [4mfragment-name[24m  [4mscrap[24m. Like @dn, but line numbers continue from the
+       @dN [4mfragment-name[24m [4mscrap[24m. Like @dn, but line numbers continue  from  the
        previous numbered scrap.
        @D [4mfragment-name[24m [4mscrap[24m. Like @d, but the scrap may break across pages.
        @Dn [4mfragment-name[24m [4mscrap[24m. Like @D except with line numbering.
@@ -65,54 +69,54 @@
        Line numbering needs [1m\usepackage{lineno} [22min the document.
 
        @q [4mfragment-name[24m [4mscrap[24m. Define a quoted fragment.  Fragment uses in the
-       scrap are not expanded in the output, allowing you to construct  output
+       scrap  are not expanded in the output, allowing you to construct output
        files which can, perhaps after further processing, be input to [4mnuweb.[0m
        @Q [4mfragment-name[24m [4mscrap[24m. Like @q, but the scrap may break across pages.
 
-       Scraps  have specific begin and end markers; which begin and end marker
+       Scraps have specific begin and end markers; which begin and end  marker
        you use determines how the scrap will be typeset in the .tex file:
-       [1m@{[22m...[1m@} [22mfor verbatim "terminal style" formatting or, with the -l  flag,
+       [1m@{[22m...[1m@}  [22mfor verbatim "terminal style" formatting or, with the -l flag,
        LaTeX listing package.
        [1m@[[22m...[1m@] [22mfor LaTeX paragraph mode formatting, and
        [1m@([22m...[1m@) [22mfor LaTeX math mode formatting.
-       Any  amount  of  whitespace (including carriage returns) may appear be-
+       Any amount of whitespace (including carriage returns)  may  appear  be-
        tween a name and the beginning of a scrap.
 
-       Several code/file scraps may have the  same  name;  [4mnuweb[24m  concatenates
-       their  definitions  to  produce a single scrap.  Code scrap definitions
-       are like macro definitions; [4mnuweb[24m extracts a program by  expanding  one
-       scrap.   The  definition  of  that  scrap  contains references to other
-       scraps, which are themselves expanded, and so on.   [4mNuweb[24m's  output  is
-       readable;  it preserves the indentation of expanded scraps with respect
+       Several  code/file  scraps  may  have the same name; [4mnuweb[24m concatenates
+       their definitions to produce a single scrap.   Code  scrap  definitions
+       are  like  macro definitions; [4mnuweb[24m extracts a program by expanding one
+       scrap.  The definition of  that  scrap  contains  references  to  other
+       scraps,  which  are  themselves expanded, and so on.  [4mNuweb[24m's output is
+       readable; it preserves the indentation of expanded scraps with  respect
        to the scraps in which they appear.
 
-       Fragment names may be abbreviated, in definitions  and  in  uses:  type
-       enough  characters to identify the name uniquely, followed by three pe-
+       Fragment  names  may  be  abbreviated, in definitions and in uses: type
+       enough characters to identify the name uniquely, followed by three  pe-
        riods ([1m...[22m).
 
 [1mPER FILE OPTIONS[0m
-       When defining an output file, the programmer has the  option  of  using
+       When  defining  an  output file, the programmer has the option of using
        flags after the file name to control the output, e.g. [1m@o test.c -i -cc[22m.
 
        [1m-d [22moption, [4mNuweb[24m will emit [1m#line [22mdirectives at scrap boundaries.
-       [1m-i  [22moption,  [4mNuweb[24m  suppresses the indentation of fragments (useful for
+       [1m-i [22moption, [4mNuweb[24m suppresses the indentation of  fragments  (useful  for
        [1mFortran[22m).
        [1m-t [22moption makes [4mnuweb[24m copy tabs untouched from input to output.
-       [1m-c[4m[22mx[24m Include comments in the output file.  [4mx[24m may be [1mc [22mfor  C-style  com-
+       [1m-c[4m[22mx[24m  Include  comments in the output file.  [4mx[24m may be [1mc [22mfor C-style com-
        ments, [1m+ [22mfor C++ and [1mp [22mfor Perl and similar.
 
 [1mFRAGMENT USES AND PARAMETERS[0m
        Inside a scrap:
 
        [1m@<[4m[22mfragment-name[24m[1m@>[0m
-              Expands  the fragment, indented like the use. Recursive uses are
+              Expands the fragment, indented like the use. Recursive uses  are
               an error.
 
        [1m@<+ [4m[22mfragment-name[24m[1m@>[0m
               Expands the global fragment of that name (see SECTIONS).
 
-       A fragment name may contain parameters, written as [1m@'[4m[22mdefault[24m[1m@'[22m. In  the
-       scrap,  [1m@1 [22m... [1m@9 [22mstand for the arguments. In a use, an argument may be
+       A  fragment name may contain parameters, written as [1m@'[4m[22mdefault[24m[1m@'[22m. In the
+       scrap, [1m@1 [22m... [1m@9 [22mstand for the arguments. In a use, an argument may  be
        given as:
 
        [1m@'[4m[22mstring[24m[1m@'[0m
@@ -127,8 +131,8 @@
        [1m@1 [22m... [1m@9[0m
               an argument of the calling fragment.
 
-       If a use is abbreviated and an argument is missing,  the  [4mdefault[24m  from
-       the  definition  is used.  The old form [1m@<[4m[22mname[24m[1m@([4m[22ma1[24m[1m@,[4m[22ma2[24m[1m@)@> [22mis still ac-
+       If  a  use  is abbreviated and an argument is missing, the [4mdefault[24m from
+       the definition is used.  The old form [1m@<[4m[22mname[24m[1m@([4m[22ma1[24m[1m@,[4m[22ma2[24m[1m@)@> [22mis  still  ac-
        cepted.
 
 [1mOTHER COMMANDS INSIDE SCRAPS[0m
@@ -137,8 +141,8 @@
        [1m@t     [22mThe title of the fragment, with arguments substituted.
 
        [1m@x[4m[22mlabel[24m[1m@x[0m
-              Marks a place in the scrap. It expands to the scrap number  fol-
-              lowed  by  a  counter; [1m@x[4m[22mlabel[24m[1m@x [22min the text expands to the same
+              Marks  a place in the scrap. It expands to the scrap number fol-
+              lowed by a counter; [1m@x[4m[22mlabel[24m[1m@x [22min the text expands  to  the  same
               value, to refer to that place.
 
        [1m@#     [22mAt the beginning of a line: don't indent this line.
@@ -151,19 +155,19 @@
               (the line break is not written); the woven scrap is unchanged.
 
        [1m@_[4m[22mkeyword[24m[1m@_[0m
-              Typesets the keyword in bold; the markers  are  dropped  in  the
+              Typesets  the  keyword  in  bold; the markers are dropped in the
               output file.
 
        [1m@c     [22mInserts the preceding block comment (see BLOCK COMMENTS).
 
 [1mBLOCK COMMENTS[0m
        [1m@c [22min the text
-              Starts  a block comment: the following text up to the next [1m@c [22mor
-              the next definition. It is typeset as  usual;  if  a  definition
+              Starts a block comment: the following text up to the next [1m@c  [22mor
+              the  next  definition.  It  is typeset as usual; if a definition
               ends it, comment and scrap are kept together on one page.
 
        [1m@c [22min a scrap
-              Inserts  the last block comment before the scrap into the output
+              Inserts the last block comment before the scrap into the  output
               file, as a comment in the style of the file's [1m-c[4m[22mx[24m flag (as plain
               text without it), broken into lines of about 60 characters.  The
               document shows ``(Comment)'' there.
@@ -171,36 +175,36 @@
 [1mMINOR COMMANDS[0m
        @@    Causes a single ``at-sign'' to be copied into the output.
        @i     [1mfilename [22mcauses the file named to be included.
-       @r[4mx[24m    Changes the escape character from @ to [4mx[24m.   Must  appear  before
+       @r[4mx[24m     Changes  the  escape character from @ to [4mx[24m.  Must appear before
        any scrap.
        @v     Replaced by the string given with [1m-V[22m.
        @f     Creates an index of output files.
        @m     Creates an index of fragments.
        @u     Creates an index of user-specified identifiers.
 
-       In  the  text (outside scraps), [1m@{[22m...[1m@} [22mtypesets material like a scrap,
+       In the text (outside scraps), [1m@{[22m...[1m@} [22mtypesets material like  a  scrap,
        and [1m@<[4m[22mfragment-name[24m[1m@> [22minserts the expanded fragment verbatim.
 
        Note that [1m@f [22mand [1m@s [22mmean different things inside and outside scraps.
 
 [1mIDENTIFIERS[0m
-       Identifiers for the index are listed at the end of a scrap, before  the
+       Identifiers  for the index are listed at the end of a scrap, before the
        [1mend of scrap [22mmark [1m@}[22m, e.g. [1m@| FOO BAR @* BAZ @}[22m.
 
        [1m@| [4m[22midentifiers[0m
-              Defined  in this scrap. Their uses in other scraps are found au-
+              Defined in this scrap. Their uses in other scraps are found  au-
               tomatically.
 
        [1m@* [4m[22midentifiers[0m
               Used in this scrap, even if they don't appear in its text.
 
 [1mSECTIONS[0m
-       Outside scraps, [1m@s [22mstarts a local section and [1m@S [22mends it, returning  to
-       the  base section. Fragment names and identifiers of different sections
+       Outside  scraps, [1m@s [22mstarts a local section and [1m@S [22mends it, returning to
+       the base section. Fragment names and identifiers of different  sections
        are kept apart.
 
        [1m@d+[22m, [1m@D+[22m, [1m@q+[22m, [1m@Q+ [4m[22mfragment-name[24m [4mscrap[0m
-              Define a global fragment, accessible in all sections;  otherwise
+              Define  a global fragment, accessible in all sections; otherwise
               like [1m@d[22m, [1m@D[22m, [1m@q[22m, [1m@Q [22m(also [1m@d+n[22m, [1m@d+N[22m).
 
        [1m@<+ [4m[22mfragment-name[24m[1m@>[0m
@@ -252,4 +256,4 @@
        Simon Wright Internet address [1msimon@pushface.org[0m
        Keith Harwood Internet address [1mKeith.Harwood@vitalmis.com[0m
 
-nuweb 1.64-frob.2                 2026-12-04                          [4mNUWEB[24m(1)
+nuweb 1.64-frob.3                 2026-12-05                          [4mNUWEB[24m(1)

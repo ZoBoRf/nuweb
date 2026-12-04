@@ -1,4 +1,4 @@
-.TH NUWEB 1 "2026-12-04" "nuweb 1.64-frob.2"
+.TH NUWEB 1 "2026-12-05" "nuweb 1.64-frob.3"
 .SH NAME
 nuweb \- a literate programming tool
 .SH SYNOPSIS
@@ -67,6 +67,12 @@ LaTeX, with the package options being in the text.
 .br
 \fB-I path\fP Provide a directory to search for included files. This
 may appear several times.
+.br
+\fB-C chars\fP Treat the characters in \fIchars\fP as part of
+identifiers (besides letters, digits and the underscore) when nuweb
+looks for uses of identifiers in scraps. For example \fB-C-?\fP keeps a
+declared \fBPRINT\fP from matching inside \fBPRINT-VOCAB\fP or
+\fBPRINT?\fP.
 
 .SH FORMAT OF NUWEB FILES
 A

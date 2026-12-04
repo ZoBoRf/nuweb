@@ -30,6 +30,11 @@ using LaTeX2HTML.
 For the latest version check the SourceForge page:
     http://nuweb.sourceforge.net/
 
+Changes in Version 1.64-frob.3:
+-C chars: extra identifier characters for matching identifiers in
+scraps, e.g. -C-?! for MDL/Lisp names like PRINT-VOCAB or TYPE?
+(see changes/changes.md).
+
 Changes in Version 1.64-frob.2:
 @\ at the end of a scrap line joins it with the next line in output
 files (see changes/changes.md).

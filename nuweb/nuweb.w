@@ -130,7 +130,7 @@ urlcolor={linkcolor}%
 \setlength{\textwidth}{6.5in}
 \setlength{\marginparwidth}{0.5in}
 
-\title{Nuweb Version 1.64-frob.2 \\ A Simple Literate Programming Tool}
+\title{Nuweb Version 1.64-frob.3 \\ A Simple Literate Programming Tool}
 \date{}
 \author{Preston Briggs\thanks{This work has been supported by ARPA,
 through ONR grant N00014-91-J-1989.}
@@ -840,6 +840,14 @@ in your document.
 
 \item[\tt -V {\it string}] Provide \textit{string} as the
 replacement for the @@v operation.
+\item[\tt -C {\it chars}] Treat the characters in \textit{chars} as
+part of identifiers, in addition to letters, digits and the
+underscore. Nuweb finds the identifiers declared with \verb"@@|" wherever
+their spelling occurs in a scrap, and rejects a match that seems to be
+part of a longer token. By default \verb|-| is an operator character,
+so a declared \verb|PRINT| would be ``used'' in \verb|PRINT-VOCAB|.
+For a language like MDL or Lisp, where \verb|-|, \verb|?| or
+\verb|!| are part of names, give e.g.\ \verb|-C-?!|.
 \end{description}
 
 \section{Generating HTML}
@@ -1084,10 +1092,10 @@ Finally, for best portability, I seem to need a file containing
 
 void show_usage(char *command_name)
 {
-  fprintf(stderr, "\nNuweb Version 1.64-frob.2. "
+  fprintf(stderr, "\nNuweb Version 1.64-frob.3. "
                     "A Simple Literate Programming Tool.");
   fprintf(stderr, "\nUsage is: %s [-cdlnorstvx] "
-                  "[-I path] [-V version] "
+                  "[-I path] [-V version] [-C chars] "
                   "[-h options] [-p path] file...\n",
           command_name);
 }
@@ -1153,6 +1161,8 @@ package.
 \item[\tt -r] Turn on hyperlinks. You must include the |usepackage|
 options in the text.
 \item[\tt -l] Use the \texttt{listings} package for formatting scraps.
+\item[\tt -C {\it chars}] Treat the characters in \textit{chars} as
+part of identifiers when matching identifiers in scraps.
 \end{description}
 
 There are two ways to get hyper-links into your documentation. With
@@ -1204,10 +1214,14 @@ extern char * hyperoptions; /* The options to pass to the
 extern int includepath_flag; /* Do we have an include path? */
 extern struct incl{char * name; struct incl * next;} * include_list;
                        /* The list of include paths */
+extern int idchars_flag; /* Do we have extra identifier characters? */
+extern char * extra_id_chars; /* Characters that count as part of an
+                                 identifier, besides letters, digits
+                                 and the underscore */
 @| tex_flag html_flag output_flag compare_flag verbose_flag number_flag
 scrap_flag dangling_flag xref_flag version_info_flag
 version_string hyperref_flag hyperopt_flag hyperoptions includepath_flag
-incl @}
+incl idchars_flag extra_id_chars @}
 
 The flags are all initialized for correct default behavior.
 
@@ -1234,6 +1248,8 @@ char * hyperoptions = "";
 int includepath_flag = FALSE; /* Do we have an include path? */
 struct incl * include_list = NULL;
                        /* The list of include paths */
+int idchars_flag = FALSE;
+char * extra_id_chars = "";
 @}
 
 A global variable \verb|nw_char| will be used for the nuweb
@@ -1273,6 +1289,7 @@ command-line arguments.
     @<Perhaps get the version info string@>
     @<Perhaps get the hyperref options@>
     @<Perhaps add an include path@>
+    @<Perhaps get the extra identifier characters@>
   }
   else break;
 }@}
@@ -1290,6 +1307,8 @@ and also avoids ambiguity about which value goes with which flag.
     switch (c) {
       case 'c': compare_flag = FALSE;
                 break;
+      case 'C': idchars_flag = TRUE;
+                goto HasValue;
       case 'd': dangling_flag = TRUE;
                 break;
       case 'h': hyperopt_flag = TRUE;
@@ -1352,6 +1371,21 @@ and also avoids ambiguity about which value goes with which flag.
       p = &((*p)->next);
    *p = le;
    includepath_flag = FALSE;
+}
+@}
+
+The \verb|-C| flag gives extra identifier characters (see
+Section~\ref{sec:reject-matches}). Like the other values it may butt up
+to its flag (\verb|-C-?|) or follow as the next argument
+(\verb|-C -?|); the next argument is taken as it is, even when it
+starts with a minus sign.
+@d Perhaps get the extra identifier characters
+@{if (idchars_flag)
+{
+  if (*s == '\0')
+    s = argv[arg++];
+  extra_id_chars = s;
+  idchars_flag = FALSE;
 }
 @}
 
@@ -6706,12 +6740,34 @@ longer token. Of course, the concept of {\sl token\/} is
 language-dependent, so we may be occasionally mistaken.
 For the present, we'll consider the mechanism an experiment.
 
+Which characters belong to a token depends on the language. In C an
+identifier consists of letters, digits and underscores, and \verb|-|
+is an operator; in Lisp-like languages such as MDL an atom like
+\verb|PRINT-VOCAB| or \verb|TYPE?| includes \verb|-| and \verb|?|.
+The \verb|-C| flag names extra identifier characters. They count as
+\verb|sym_char| and no longer as \verb|op_char|, so with \verb|-C-?|
+a declared \verb|PRINT| does not match inside \verb|PRINT-VOCAB|, nor
+\verb|TYPE| inside \verb|TYPE?|.
+\label{sec:reject-matches}
+
 @o scraps.c -cc
-@{#define sym_char(c) (isalnum(c) || (c) == '_')
+@{static int extra_id_char(c)
+     char c;
+{
+  return c != '\0' && strchr(extra_id_chars, c) != NULL;
+}
+
+static int sym_char(c)
+     char c;
+{
+  return isalnum((unsigned char)c) || c == '_' || extra_id_char(c);
+}
 
 static int op_char(c)
      char c;
 {
+  if (extra_id_char(c))
+    return FALSE;
   switch (c) {
     case '!':           case '#': case '%': case '$': case '^':
     case '&': case '*': case '-': case '+': case '=': case '/':
@@ -6721,7 +6777,7 @@ static int op_char(c)
       return c==nw_char ? TRUE : FALSE;
   }
 }
-@| sym_char op_char @}
+@| extra_id_char sym_char op_char @}
 
 @o scraps.c -cc
 @{static int reject_match(name, post, reader)
@@ -6959,7 +7015,7 @@ back to the first empty chunk.
 
 Here is the UNIX man page for nuweb:
 
-@O nuweb.1 @{.TH NUWEB 1 "2026-12-04" "nuweb 1.64-frob.2"
+@O nuweb.1 @{.TH NUWEB 1 "2026-12-05" "nuweb 1.64-frob.3"
 .SH NAME
 nuweb \- a literate programming tool
 .SH SYNOPSIS
@@ -7028,6 +7084,12 @@ LaTeX, with the package options being in the text.
 .br
 \fB-I path\fP Provide a directory to search for included files. This
 may appear several times.
+.br
+\fB-C chars\fP Treat the characters in \fIchars\fP as part of
+identifiers (besides letters, digits and the underscore) when nuweb
+looks for uses of identifiers in scraps. For example \fB-C-?\fP keeps a
+declared \fBPRINT\fP from matching inside \fBPRINT-VOCAB\fP or
+\fBPRINT?\fP.
 
 .SH FORMAT OF NUWEB FILES
 A

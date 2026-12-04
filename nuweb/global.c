@@ -38,6 +38,8 @@ char * hyperoptions = "";
 int includepath_flag = FALSE; /* Do we have an include path? */
 struct incl * include_list = NULL;
                        /* The list of include paths */
+int idchars_flag = FALSE;
+char * extra_id_chars = "";
 int nw_char='@';
 char *command_name = NULL;
 unsigned char current_sector = 1;
