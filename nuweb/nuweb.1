@@ -1,4 +1,4 @@
-.TH NUWEB 1 "2026-12-01" "nuweb 1.64-frob.1"
+.TH NUWEB 1 "2026-12-04" "nuweb 1.64-frob.2"
 .SH NAME
 nuweb \- a literate programming tool
 .SH SYNOPSIS
@@ -207,6 +207,10 @@ Don't indent the following fragment expansion.
 .TP
 \fB@%\fP
 Comments out the rest of the line.
+.TP
+\fB@\e\fP
+At the end of a line: join it with the next line in output files (the
+line break is not written); the woven scrap is unchanged.
 .TP
 \fB@_\fP\fIkeyword\fP\fB@_\fP
 Typesets the keyword in bold; the markers are dropped in the output file.

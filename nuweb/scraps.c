@@ -332,6 +332,13 @@ int collect_scrap()
                             push('\n', &writer);
                             c = source_get();
                             break;
+                  case '\\': {
+                                     do
+                                             c = source_get();
+                                     while (c != '\n' && c != EOF);
+                             }
+                            c = source_get();
+                            break;
                   case 'x': {
                                /* Get label from */
                                char  label_name[MAX_NAME_LEN];

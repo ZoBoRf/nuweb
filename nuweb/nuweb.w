@@ -130,7 +130,7 @@ urlcolor={linkcolor}%
 \setlength{\textwidth}{6.5in}
 \setlength{\marginparwidth}{0.5in}
 
-\title{Nuweb Version 1.64-frob.1 \\ A Simple Literate Programming Tool}
+\title{Nuweb Version 1.64-frob.2 \\ A Simple Literate Programming Tool}
 \date{}
 \author{Preston Briggs\thanks{This work has been supported by ARPA,
 through ONR grant N00014-91-J-1989.}
@@ -513,6 +513,19 @@ comments. Nuweb provides the command
 \verb|@@%|
 \end{quote}only to be used inside scraps. It behaves exactly the same
 as \verb|%| in the normal {\LaTeX} text body.
+
+The command \verb|@@\| at the end of a line inside a scrap joins that
+line with the next one in output files: the line break is not written.
+In the woven document the scrap is shown unchanged (without the
+\verb|@@\|). This is useful when every fragment body starts with a
+line break: fragments listed one per line,
+\begin{quote}
+\verb|@@<First@@>@@\|\\
+\verb|@@<Second@@>|
+\end{quote}
+are then separated by just the line break that starts \verb|Second|.
+Note that \verb|#line| directives (\verb|-#|) after a joined line are
+off by one.
 
 When scraps are written to a program file or a documentation file, tabs are
 expanded into spaces by default. Currently, I assume tab stops are set
@@ -1071,7 +1084,7 @@ Finally, for best portability, I seem to need a file containing
 
 void show_usage(char *command_name)
 {
-  fprintf(stderr, "\nNuweb Version 1.64-frob.1. "
+  fprintf(stderr, "\nNuweb Version 1.64-frob.2. "
                     "A Simple Literate Programming Tool.");
   fprintf(stderr, "\nUsage is: %s [-cdlnorstvx] "
                   "[-I path] [-V version] "
@@ -1758,7 +1771,7 @@ skipped:  ;
      case '7': case '8': case '9': case '_':
      case 'f': case '#': case '+': case '-':
      case 'v': case '*': case 'c': case '\'':
-     case 's':
+     case 's': case '\\':
         break;
      default:
         if (c != nw_char) {
@@ -2924,6 +2937,8 @@ this function. It updates the scrap formatting directives accordingly.
               break;
     case '%': @<Skip commented-out code@>
               break;
+    case '\\':   /* line join: only matters in output files */
+              break;
     case '_': @<Bold Keyword@>
               break;
     case 't': @<Italic "@'fragment title@'"@>
@@ -2983,6 +2998,21 @@ pointed out any during the first pass.
         do
                 c = source_get();
         while (c != '\n');
+}@}
+
+The command \verb|@@\| at the end of a scrap line joins the line with
+the next one in output files: the line break is dropped (anything
+between \verb|@@\| and the line break is ignored). The woven scrap
+still shows two lines; only the command itself disappears. This lets a
+scrap list fragment invocations one per line while their expansions
+follow each other directly, e.g.\ when every fragment body starts with
+a line break of its own.
+
+@d Join with the next line
+@{{
+        do
+                c = source_get();
+        while (c != '\n' && c != EOF);
 }@}
 
 This scrap helps deal with bold keywords:
@@ -3801,6 +3831,8 @@ We must translate HTML special keywords into entities in scraps.
               break;
     case '%': @<Skip commented-out code@>
               break;
+    case '\\':   /* line join: only matters in output files */
+              break;
     default:
          if (c==nw_char)
            {
@@ -4255,7 +4287,7 @@ hence this whole unsatisfactory \verb|double_at| business.
       case ':': case ',': case 'x': case 'c':
       case '1': case '2': case '3': case '4': case '5':
       case '6': case '7': case '8': case '9':
-      case 'r':
+      case 'r': case '\\':
                 source_peek = c;
                 c = nw_char;
                 break;
@@ -4622,6 +4654,9 @@ extern int is_first_scrap();
     case '%': @<Skip commented-out code@>
               /* emit line break to the output file to keep #line in sync. */
               push('\n', &writer);
+              c = source_get();
+              break;
+    case '\\': @<Join with the next line@>
               c = source_get();
               break;
     case 'x': @<Get label while collecting scrap@>
@@ -6924,7 +6959,7 @@ back to the first empty chunk.
 
 Here is the UNIX man page for nuweb:
 
-@O nuweb.1 @{.TH NUWEB 1 "2026-12-01" "nuweb 1.64-frob.1"
+@O nuweb.1 @{.TH NUWEB 1 "2026-12-04" "nuweb 1.64-frob.2"
 .SH NAME
 nuweb \- a literate programming tool
 .SH SYNOPSIS
@@ -7133,6 +7168,10 @@ Don't indent the following fragment expansion.
 .TP
 \fB@@%\fP
 Comments out the rest of the line.
+.TP
+\fB@@\e\fP
+At the end of a line: join it with the next line in output files (the
+line break is not written); the woven scrap is unchanged.
 .TP
 \fB@@_\fP\fIkeyword\fP\fB@@_\fP
 Typesets the keyword in bold; the markers are dropped in the output file.

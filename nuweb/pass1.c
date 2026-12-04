@@ -129,7 +129,7 @@ void pass1(file_name)
                                     case '7': case '8': case '9': case '_':
                                     case 'f': case '#': case '+': case '-':
                                     case 'v': case '*': case 'c': case '\'':
-                                    case 's':
+                                    case 's': case '\\':
                                        break;
                                     default:
                                        if (c != nw_char) {

@@ -2,7 +2,7 @@
 
 Changes on the `frob` branch compared to nuweb 1.64 (Simon Wright).
 The branch started from 1.60; the upstream changes of 1.61 to 1.64 are
-included. The version string is now **1.64-frob.1**.
+included. The version string is now **1.64-frob.2**.
 
 ## Different marker for the first and all subsequent scraps of a macro.
 
@@ -49,10 +49,36 @@ macros), e.g.
 \renewcommand{\NWendSep}{\vspace{2ex}}
 ```
 
+## Joining lines in output files: `@\`
+
+`@\` at the end of a scrap line joins the line with the next one in
+output files: the line break (and anything between `@\` and it) is not
+written. The woven scrap is unchanged, only the `@\` disappears.
+
+This is for documents whose fragment bodies start with a line break
+(`@{` followed by a new line, so a numbered scrap shows an empty line 1).
+A scrap that lists such fragments one per line would put an extra empty
+line before each expansion; with `@\` the fragments follow each other
+directly:
+
+```
+@O prog.mud
+@{@<First@>@\
+@<Second@>@\
+@<Third@>
+@}
+```
+
+Made for *ZILCH: The Program*
+(https://github.com/ZoBoRf/ZILCH-The-Program), whose tangled source must
+match the original file line by line. `#line` directives (`-#`) after a
+joined line are off by one. Test: `test/00/t0040a.sh`.
+New in 1.64-frob.2.
+
 ## Smaller changes
 
 - Usage message is printed by a function `show_usage()` and includes the
-  version: `Nuweb Version 1.64-frob.1. A Simple Literate Programming Tool.`
+  version: `Nuweb Version 1.64-frob.2. A Simple Literate Programming Tool.`
 - Clearer warning if setting the locale fails:
   `setlocale(LC_CTYPE,"...") failed`.
 - Man page (`nuweb.1`, generated from `nuweb.w`) documents `@dn`/`@Dn`;

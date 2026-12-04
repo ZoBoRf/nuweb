@@ -147,6 +147,9 @@
 
        [1m@%     [22mComments out the rest of the line.
 
+       [1m@\     [22mAt the end of a line: join it with the next line in output files
+              (the line break is not written); the woven scrap is unchanged.
+
        [1m@_[4m[22mkeyword[24m[1m@_[0m
               Typesets the keyword in bold; the markers  are  dropped  in  the
               output file.
@@ -249,4 +252,4 @@
        Simon Wright Internet address [1msimon@pushface.org[0m
        Keith Harwood Internet address [1mKeith.Harwood@vitalmis.com[0m
 
-nuweb 1.64-frob.1                 2026-12-01                          [4mNUWEB[24m(1)
+nuweb 1.64-frob.2                 2026-12-04                          [4mNUWEB[24m(1)

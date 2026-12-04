@@ -368,6 +368,8 @@ static void copy_scrap(file, prefix)
                                    while (c != '\n');
                            }
                            break;
+                 case '\\':   /* line join: only matters in output files */
+                           break;
                  default:
                       if (c==nw_char)
                         {

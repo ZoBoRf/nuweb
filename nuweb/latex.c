@@ -737,6 +737,8 @@ static void copy_scrap(file, prefix, name)
                                    while (c != '\n');
                            }
                            break;
+                 case '\\':   /* line join: only matters in output files */
+                           break;
                  case '_': {
                              fputs(delimit_scrap[scrap_type][1],file);
                              fprintf(file, "\\hbox{\\sffamily\\bfseries ");
